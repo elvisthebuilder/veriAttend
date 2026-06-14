@@ -1,5 +1,5 @@
 "use client";
-import { CheckCircle2, ArrowRight, LogIn, UserPlus } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 interface CompletionProps {
   role: string;
@@ -17,7 +17,7 @@ export default function CompleteScreen() {
           Thanks for your interaction!
         </h2>
       </div>
-      <div className="lg:pt-6 pt-5 flex flex-col gap-4">
+      {/* <div className="lg:pt-6 pt-5 flex flex-col gap-4">
         <div>
           <p className="text-base text-foreground text-center">
             Ready to get started?
@@ -45,7 +45,7 @@ export default function CompleteScreen() {
             Sign In
           </button>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
