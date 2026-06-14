@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, startTransition } from "react";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { onboardingQuestions } from "@/features/onboarding/questions";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { submitOnboardingAnswers } from "@/app/onboarding/action";
 
 export default function RoleQuestionsContent() {
   const { selectedRole, setCapturedAnswer, capturedAnswers } =
@@ -20,6 +21,7 @@ export default function RoleQuestionsContent() {
     () => capturedAnswers || {},
   );
   const [IsMounted, setIsMounted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     setIsMounted(true);
@@ -53,11 +55,23 @@ export default function RoleQuestionsContent() {
       const nextStep = currentStep + 1;
       router.push(`${pathName}?step=${nextStep}`);
     } else {
+      setError(null);
       // save answers map to Zustand
       setCapturedAnswer(answers);
-      console.log(answers);
 
-      router.push("/onboarding/complete");
+      // Dispatch the answers directly to the server action
+      startTransition(async () => {
+        const result = await submitOnboardingAnswers(answers);
+
+        if (result.success) {
+          // apply force refresh to update the auth middleware
+          router.refresh();
+          router.push("/onboarding/complete");
+        } else {
+          setError(result.error || "Failed to save responses.");
+        }
+      });
+      console.log(answers);
     }
   };
 
