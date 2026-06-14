@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function signUpUser(formData: FormData) {
   // target destination url
-  let redirectToDashboard = false;
+  let redirectToQuestionBoard = false;
 
   try {
     // FormData
@@ -86,7 +86,7 @@ export async function signUpUser(formData: FormData) {
       redirect: false,
     });
 
-    redirectToDashboard = true;
+    redirectToQuestionBoard = true;
   } catch (error) {
     console.error("Critical registration error hook:", error);
     return {
@@ -95,7 +95,7 @@ export async function signUpUser(formData: FormData) {
     };
   }
 
-  if (redirectToDashboard) {
+  if (redirectToQuestionBoard) {
     redirect("/onboarding/questions");
   }
 }

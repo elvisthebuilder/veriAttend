@@ -9,7 +9,7 @@ declare module "next-auth" {
       groupRole?: string | null;
       studentId?: string | null;
       academicGroupId?: string | null;
-      hasCompletedOnboarding: false;
+      hasCompletedOnboarding: boolean;
     } & DefaultSession["user"];
   }
 
@@ -19,7 +19,7 @@ declare module "next-auth" {
     groupRole?: string | null;
     studentId?: string | null;
     academicGroupId?: string | null;
-    hasCompletedOnboarding: false;
+    hasCompletedOnboarding: boolean;
   }
 }
 
@@ -30,6 +30,6 @@ declare module "next-auth/jwt" {
     groupRole?: string | null;
     studentId?: string | null;
     academicGroupId?: string | null;
-    hasCompletedOnboarding: false;
+    hasCompletedOnboarding: boolean;
   }
 }

@@ -171,6 +171,11 @@ export default function RoleQuestionsContent() {
           />
         </button>
       </div>
+      {error && (
+        <div className="p-3.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs font-medium rounded-xl animate-fade-in">
+          {error}
+        </div>
+      )}
     </div>
   );
 }

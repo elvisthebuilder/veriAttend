@@ -46,7 +46,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           groupRole: user.groupRole || null,
           studentId: user.studentId || null,
           academicGroupId: user.academicGroupId || null,
-          hasCompletedOnboarding: false,
+          hasCompletedOnboarding: user.hasCompletedOnboarding,
         };
       },
     }),

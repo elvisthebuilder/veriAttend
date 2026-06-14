@@ -29,7 +29,7 @@ export const authConfig = {
         session.user.groupRole = token.groupRole as string | null;
         session.user.academicGroupId = token.academicGroupId as string | null;
         session.user.hasCompletedOnboarding =
-          token.hasCompletedOnboarding as false;
+          token.hasCompletedOnboarding as boolean;
       }
       return session;
     },
