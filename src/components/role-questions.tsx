@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, startTransition } from "react";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { onboardingQuestions } from "@/features/onboarding/questions";
 import { useOnboardingStore } from "@/store/useOnboardingStore";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { submitOnboardingAnswers } from "@/app/onboarding/action";
 
 export default function RoleQuestionsContent() {
   const { selectedRole, setCapturedAnswer, capturedAnswers } =
@@ -20,6 +21,7 @@ export default function RoleQuestionsContent() {
     () => capturedAnswers || {},
   );
   const [IsMounted, setIsMounted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     setIsMounted(true);
@@ -48,16 +50,40 @@ export default function RoleQuestionsContent() {
     setCapturedAnswer(updatedAnswers);
   };
 
+  // Synchronize local state if the persistence layer loads asynchronously
+  useEffect(() => {
+    if (
+      IsMounted &&
+      capturedAnswers &&
+      Object.keys(capturedAnswers).length > 0
+    ) {
+      setAnswers(capturedAnswers);
+    }
+  }, [IsMounted, capturedAnswers]);
+
   const handleNext = () => {
+    setCapturedAnswer(answers);
     if (currentStep < totalSteps - 1) {
       const nextStep = currentStep + 1;
       router.push(`${pathName}?step=${nextStep}`);
     } else {
+      setError(null);
       // save answers map to Zustand
       setCapturedAnswer(answers);
-      console.log(answers);
 
-      router.push("/onboarding/complete");
+      // Dispatch the answers directly to the server action
+      startTransition(async () => {
+        const result = await submitOnboardingAnswers(answers);
+
+        if (result.success) {
+          // apply force refresh to update the auth middleware
+          router.refresh();
+          router.push("/onboarding/complete");
+        } else {
+          setError(result.error || "Failed to save responses.");
+        }
+      });
+      console.log(answers);
     }
   };
 
@@ -80,11 +106,12 @@ export default function RoleQuestionsContent() {
         <button
           type="button"
           onClick={handlePrev}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer group"
+          disabled={currentStep === 0}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-muted-foreground"
         >
           <ArrowLeft
             size={13}
-            className="group-hover:-translate-x-0.5 transition-transform"
+            className="group-hover:-translate-x-0.5 group-disabled:translate-x-0 transition-transform"
           />
           Back
         </button>
@@ -157,6 +184,11 @@ export default function RoleQuestionsContent() {
           />
         </button>
       </div>
+      {error && (
+        <div className="p-3.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs font-medium rounded-xl animate-fade-in">
+          {error}
+        </div>
+      )}
     </div>
   );
 }
