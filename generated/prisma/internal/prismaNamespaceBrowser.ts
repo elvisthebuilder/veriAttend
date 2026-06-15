@@ -136,10 +136,10 @@ export const UserScalarFieldEnum = {
   password: 'password',
   role: 'role',
   groupRole: 'groupRole',
+  isPasswordSetupComplete: 'isPasswordSetupComplete',
   studentId: 'studentId',
   onboardingAnswers: 'onboardingAnswers',
   hasCompletedOnboarding: 'hasCompletedOnboarding',
-  mustChangePassword: 'mustChangePassword',
   academicGroupId: 'academicGroupId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

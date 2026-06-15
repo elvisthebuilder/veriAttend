@@ -20,6 +20,7 @@ export async function submitOnboardingAnswers(answers: Record<string, any>) {
       data: {
         onboardingAnswers: answers,
         hasCompletedOnboarding: true,
+        isPasswordSetupComplete: true,
       },
     });
 

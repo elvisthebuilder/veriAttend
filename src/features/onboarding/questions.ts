@@ -1,4 +1,4 @@
-import { UserRole } from "@/types/auth";
+import { UserAnswerQuestionRole, UserRole } from "@/types/auth";
 
 export interface Question {
   title: string;

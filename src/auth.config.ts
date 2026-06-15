@@ -17,7 +17,9 @@ export const authConfig = {
         token.studentId = user.studentId;
         token.academicGroupId = user.academicGroupId;
         token.hasCompletedOnboarding = user.hasCompletedOnboarding;
+        token.isPasswordSetupComplete = user.isPasswordSetupComplete;
       }
+
       return token;
     },
 
@@ -30,6 +32,8 @@ export const authConfig = {
         session.user.academicGroupId = token.academicGroupId as string | null;
         session.user.hasCompletedOnboarding =
           token.hasCompletedOnboarding as boolean;
+        session.user.isPasswordSetupComplete =
+          token.isPasswordSetupComplete as boolean;
       }
       return session;
     },

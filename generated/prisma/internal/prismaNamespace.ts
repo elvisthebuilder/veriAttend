@@ -1249,10 +1249,10 @@ export const UserScalarFieldEnum = {
   password: 'password',
   role: 'role',
   groupRole: 'groupRole',
+  isPasswordSetupComplete: 'isPasswordSetupComplete',
   studentId: 'studentId',
   onboardingAnswers: 'onboardingAnswers',
   hasCompletedOnboarding: 'hasCompletedOnboarding',
-  mustChangePassword: 'mustChangePassword',
   academicGroupId: 'academicGroupId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1444,6 +1444,13 @@ export type ListEnumGroupRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -1454,13 +1461,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

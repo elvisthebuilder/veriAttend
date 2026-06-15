@@ -10,6 +10,7 @@ declare module "next-auth" {
       studentId?: string | null;
       academicGroupId?: string | null;
       hasCompletedOnboarding: boolean;
+      isPasswordSetupComplete: boolean;
     } & DefaultSession["user"];
   }
 
@@ -20,6 +21,7 @@ declare module "next-auth" {
     studentId?: string | null;
     academicGroupId?: string | null;
     hasCompletedOnboarding: boolean;
+    isPasswordSetupComplete: boolean;
   }
 }
 
@@ -31,5 +33,6 @@ declare module "next-auth/jwt" {
     studentId?: string | null;
     academicGroupId?: string | null;
     hasCompletedOnboarding: boolean;
+    isPasswordSetupComplete: boolean;
   }
 }

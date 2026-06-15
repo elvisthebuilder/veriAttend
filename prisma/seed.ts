@@ -1,7 +1,9 @@
 import { prisma } from "@/lib/prisma";
+import bcrypt from "bcryptjs";
 import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
+import { Role } from "../generated/prisma/enums";
 
 const main = async () => {
   // List of all files in order of database dependency
@@ -19,7 +21,7 @@ const main = async () => {
     `DROP SCHEMA public CASCADE; CREATE SCHEMA public;`,
   );
 
-  console.log("🛠️ Syncing database tables structural layout...");
+  console.log("Syncing database tables structural layout...");
   execSync("npx prisma db push", { stdio: "inherit" });
 
   for (const file of sqlFiles) {
@@ -58,7 +60,66 @@ const main = async () => {
       }
     }
   }
-  console.log("Seeding completed successfully..");
+
+  //   Seeding Admin
+  console.log("Provisioning system administrator user record...");
+  const adminEmail = "admin@workspace.edu";
+  const adminPassword = "SuperSecureFixedAdminPassword2026!";
+
+  const existingAdmin = await prisma.user.findUnique({
+    where: { email: adminEmail },
+  });
+
+  if (!existingAdmin) {
+    const hashedAdminPwd = await bcrypt.hash(adminPassword, 12);
+    await prisma.user.create({
+      data: {
+        firstName: "System",
+        lastName: "Administrator",
+        email: adminEmail,
+        password: hashedAdminPwd,
+        role: Role.ADMIN,
+        isPasswordSetupComplete: false,
+        hasCompletedOnboarding: false,
+      },
+    });
+    console.log("Master Admin account successfully generated!");
+  }
+
+  // Seeding lecturer temporary
+  console.log("Provisioning temporary lecturer records...");
+  const mockLecturers = [
+    { email: "lecturer1@workspace.edu", firstName: "John", lastName: "Doe" },
+    { email: "lecturer2@workspace.edu", firstName: "Jane", lastName: "Smith" },
+  ];
+
+  const genericTempPassword = "Welcome@Lecturer2026";
+  const hashedLecturerPwd = await bcrypt.hash(genericTempPassword, 12);
+
+  for (const lec of mockLecturers) {
+    const existingLec = await prisma.user.findUnique({
+      where: { email: lec.email },
+    });
+
+    if (!existingLec) {
+      await prisma.user.create({
+        data: {
+          firstName: lec.firstName,
+          lastName: lec.lastName,
+          email: lec.email,
+          password: hashedLecturerPwd,
+          role: Role.LECTURER,
+          isPasswordSetupComplete: false,
+          hasCompletedOnboarding: false,
+        },
+      });
+      console.log(
+        `Provisioned Lecturer: ${lec.email} | Temp Password: ${genericTempPassword}`,
+      );
+    }
+  }
+
+  console.log("All seeding processes completed successfully!");
 };
 
 main()

@@ -4,7 +4,7 @@ import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import bcryptjs from "bcryptjs";
 import { authConfig } from "./auth.config";
-import { prisma } from "./lib/prisma";
+import { prisma } from "@/lib/prisma";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -47,8 +47,35 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           studentId: user.studentId || null,
           academicGroupId: user.academicGroupId || null,
           hasCompletedOnboarding: user.hasCompletedOnboarding,
+          isPasswordSetupComplete: user.isPasswordSetupComplete,
         };
       },
     }),
   ],
+
+  callbacks: {
+    ...authConfig.callbacks,
+
+    async jwt(params) {
+      // First, let the standard configuration apply base token properties
+      const token = await authConfig.callbacks.jwt(params);
+
+      const { trigger, session } = params;
+
+      // Second, if it's an update trigger, run the deep Prisma database validation pass
+      if (trigger === "update" && token?.id) {
+        const freshUser = await prisma.user.findUnique({
+          where: { id: token.id as string },
+        });
+
+        if (freshUser) {
+          console.log("Database aligned with token session map!");
+          token.hasCompletedOnboarding = freshUser.hasCompletedOnboarding;
+          token.isPasswordSetupComplete = freshUser.isPasswordSetupComplete;
+        }
+      }
+
+      return token;
+    },
+  },
 });
