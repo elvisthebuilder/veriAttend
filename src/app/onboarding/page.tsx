@@ -270,24 +270,25 @@ export default function OnboardingContainer() {
           />
         </button>
       </div> */}
-      <div className="mt-5 lg:mt-10 flex items-center justify-between border-t border-border/60 dark:border-slate-800/60 pt-6 gap-4 w-full">
-        <div className="flex items-center gap-3">
+      <div className="mt-5 lg:mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between border-t border-border/60 dark:border-slate-800/60 pt-6 gap-3 w-full">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
           {step === "studentGroup" && (
             <button
               type="button"
               onClick={handleGoBack}
-              className="px-4 py-2.5 border border-border/80 text-muted-foreground hover:text-foreground rounded-xl text-sm font-medium hover:bg-accent transition-all flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 border border-border/80 text-muted-foreground hover:text-foreground rounded-xl text-sm font-medium hover:bg-accent transition-all flex items-center justify-center sm:justify-start gap-2 cursor-pointer w-full sm:w-auto"
             >
               <ArrowLeft size={14} />
               Go Back
             </button>
           )}
+
           {step === "studentGroup" && (
             <button
               type="button"
               disabled={!selectedGroupRole}
               onClick={() => handleContinue("login")}
-              className="px-4 py-2.5 border border-border/80 bg-background hover:bg-accent text-foreground rounded-xl text-sm font-medium transition-all flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 border border-border/80 bg-background hover:bg-accent text-foreground rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Sign In
             </button>
@@ -298,9 +299,8 @@ export default function OnboardingContainer() {
           type="button"
           disabled={step === "role" ? !selectedRole : !selectedGroupRole}
           onClick={() => handleContinue("signup")}
-          className="w-full sm:w-auto ml-auto px-6 py-2.5 bg-primary hover:bg-primary/95 text-primary-foreground font-medium text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 group cursor-pointer"
+          className="w-full sm:w-auto px-6 py-2.5 bg-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary/95 text-primary-foreground font-medium text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 group cursor-pointer"
         >
-          {/* Dynamic contextual text adjustments */}
           {step === "role" && selectedRole !== "student" ? (
             <>
               Continue to Sign In

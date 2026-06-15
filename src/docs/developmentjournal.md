@@ -47,6 +47,14 @@
 - How to implement syn changes from user select role and group to authentication pagee(signup page) to ensure that the user's selections are accurately reflected in the authentication process and that they can access the appropriate features based on their roles and groups.
 - How to re-structure the authentication process to accommodate different user roles and groups while maintaining a secure and user-friendly experience for all users.
 - -How to restructure the database schema to effectively manage and store user data, including their roles, groups, and captured answers from the onboarding process, while ensuring data integrity and security within the system.
+- How to implement secure authentication mechanisms to protect user data and ensure that users can access the system based on their roles and permissions, enhancing overall security and user experience within the application.
+- How to fix the bug of the onboarding process where user selections were not being accurately reflected in the authentication page, ensuring a seamless and consistent user experience throughout the onboarding and authentication process.
+- How to use Authjs to implement secure authentication mechanisms that protect user data and ensure that users can access the system based on their roles and permissions, enhancing overall security and user experience within the application.
+- How to use server action to handle authentication requests and manage user sessions securely, ensuring that users can access the system based on their roles and permissions while maintaining data integrity and security within the application.
+- How to use useSearchParams hook to manage query parameters in the URL, allowing for dynamic updates to the authentication page based on user selections during the onboarding process, ensuring a seamless and responsive user experience throughout the authentication process.
+- How to test and validate the authentication process to ensure that it works as intended and provides a secure and user-friendly experience for all users, regardless of their roles and groups.
+- How to seed the database with initial data for testing and development purposes, ensuring that the authentication process can be thoroughly tested with realistic user data and scenarios.
+- How to implement error handling and validation in the authentication process to ensure that users receive appropriate feedback and guidance when they encounter issues during sign-up or login, enhancing the overall user experience and security of the application.
 
 ### Lessons Learned:
 
@@ -54,3 +62,8 @@
 - Use useSearchParams hook to manage query parameters in the URL, allowing for dynamic updates to the authentication page based on user selections during the onboarding process.
 - The significance of implementing secure authentication mechanisms to protect user data and ensure that users can access the system based on their roles and permissions, enhancing overall security and user experience within the application.
 - Fix the bug of the onboarding process where user selections were not being accurately reflected in the authentication page, ensuring a seamless and consistent user experience throughout the onboarding and authentication process.
+- The value of testing and validating the authentication process to ensure that it works as intended and provides a secure and user-friendly experience for all users, regardless of their roles and groups.
+- The importance of seeding the database with initial data for testing and development purposes, ensuring that the authentication process can be thoroughly tested with realistic user data and scenarios.
+- The significance of implementing error handling and validation in the authentication process to ensure that users receive appropriate feedback and guidance when they encounter issues during sign-up or login, enhancing the overall user experience and security of the application.
+- The importance of maintaining clear and organized documentation throughout the development process to ensure that all team members are aligned and can easily understand the design decisions and implementation details of the system.
+- The value of continuous learning and adaptation during the development process, as challenges and new requirements arise that may require adjustments to the design and implementation of the system to ensure that it meets the needs of its users effectively.
