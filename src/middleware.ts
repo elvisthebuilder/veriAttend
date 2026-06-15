@@ -7,7 +7,7 @@ export default auth((req) => {
   const isLoggedIn = !!req.auth;
   const user = req.auth?.user as any;
 
-  console.log("🚗 Middleware Checking User Properties:", {
+  console.log("Middleware Checking User Properties:", {
     role: user?.role,
     hasCompletedOnboarding: user?.hasCompletedOnboarding,
   });
@@ -17,7 +17,7 @@ export default auth((req) => {
   if (user && user.hasCompletedOnboarding && pathname === "/dashboard") {
     const role = user.role?.toLowerCase();
 
-    console.log(`🔀 Appending missing role path context for: ${role}`);
+    console.log(`Appending missing role path context for: ${role}`);
     return Response.redirect(new URL(`/dashboard/${role}`, req.nextUrl));
   }
 
