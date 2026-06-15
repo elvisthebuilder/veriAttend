@@ -50,7 +50,19 @@ export default function RoleQuestionsContent() {
     setCapturedAnswer(updatedAnswers);
   };
 
+  // Synchronize local state if the persistence layer loads asynchronously
+  useEffect(() => {
+    if (
+      IsMounted &&
+      capturedAnswers &&
+      Object.keys(capturedAnswers).length > 0
+    ) {
+      setAnswers(capturedAnswers);
+    }
+  }, [IsMounted, capturedAnswers]);
+
   const handleNext = () => {
+    setCapturedAnswer(answers);
     if (currentStep < totalSteps - 1) {
       const nextStep = currentStep + 1;
       router.push(`${pathName}?step=${nextStep}`);
@@ -94,11 +106,12 @@ export default function RoleQuestionsContent() {
         <button
           type="button"
           onClick={handlePrev}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer group"
+          disabled={currentStep === 0}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-muted-foreground"
         >
           <ArrowLeft
             size={13}
-            className="group-hover:-translate-x-0.5 transition-transform"
+            className="group-hover:-translate-x-0.5 group-disabled:translate-x-0 transition-transform"
           />
           Back
         </button>

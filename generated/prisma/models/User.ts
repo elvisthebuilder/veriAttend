@@ -32,9 +32,9 @@ export type UserMinAggregateOutputType = {
   password: string | null
   role: $Enums.Role | null
   groupRole: $Enums.GroupRole | null
+  isPasswordSetupComplete: boolean | null
   studentId: string | null
   hasCompletedOnboarding: boolean | null
-  mustChangePassword: boolean | null
   academicGroupId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -48,9 +48,9 @@ export type UserMaxAggregateOutputType = {
   password: string | null
   role: $Enums.Role | null
   groupRole: $Enums.GroupRole | null
+  isPasswordSetupComplete: boolean | null
   studentId: string | null
   hasCompletedOnboarding: boolean | null
-  mustChangePassword: boolean | null
   academicGroupId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -64,10 +64,10 @@ export type UserCountAggregateOutputType = {
   password: number
   role: number
   groupRole: number
+  isPasswordSetupComplete: number
   studentId: number
   onboardingAnswers: number
   hasCompletedOnboarding: number
-  mustChangePassword: number
   academicGroupId: number
   createdAt: number
   updatedAt: number
@@ -83,9 +83,9 @@ export type UserMinAggregateInputType = {
   password?: true
   role?: true
   groupRole?: true
+  isPasswordSetupComplete?: true
   studentId?: true
   hasCompletedOnboarding?: true
-  mustChangePassword?: true
   academicGroupId?: true
   createdAt?: true
   updatedAt?: true
@@ -99,9 +99,9 @@ export type UserMaxAggregateInputType = {
   password?: true
   role?: true
   groupRole?: true
+  isPasswordSetupComplete?: true
   studentId?: true
   hasCompletedOnboarding?: true
-  mustChangePassword?: true
   academicGroupId?: true
   createdAt?: true
   updatedAt?: true
@@ -115,10 +115,10 @@ export type UserCountAggregateInputType = {
   password?: true
   role?: true
   groupRole?: true
+  isPasswordSetupComplete?: true
   studentId?: true
   onboardingAnswers?: true
   hasCompletedOnboarding?: true
-  mustChangePassword?: true
   academicGroupId?: true
   createdAt?: true
   updatedAt?: true
@@ -205,10 +205,10 @@ export type UserGroupByOutputType = {
   password: string
   role: $Enums.Role
   groupRole: $Enums.GroupRole | null
+  isPasswordSetupComplete: boolean
   studentId: string | null
   onboardingAnswers: runtime.JsonValue | null
   hasCompletedOnboarding: boolean
-  mustChangePassword: boolean
   academicGroupId: string | null
   createdAt: Date
   updatedAt: Date
@@ -243,10 +243,10 @@ export type UserWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   groupRole?: Prisma.EnumGroupRoleNullableFilter<"User"> | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFilter<"User"> | boolean
   studentId?: Prisma.StringNullableFilter<"User"> | string | null
   onboardingAnswers?: Prisma.JsonNullableFilter<"User">
   hasCompletedOnboarding?: Prisma.BoolFilter<"User"> | boolean
-  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   academicGroupId?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -265,10 +265,10 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
   groupRole?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPasswordSetupComplete?: Prisma.SortOrder
   studentId?: Prisma.SortOrderInput | Prisma.SortOrder
   onboardingAnswers?: Prisma.SortOrderInput | Prisma.SortOrder
   hasCompletedOnboarding?: Prisma.SortOrder
-  mustChangePassword?: Prisma.SortOrder
   academicGroupId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -291,9 +291,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   password?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   groupRole?: Prisma.EnumGroupRoleNullableFilter<"User"> | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFilter<"User"> | boolean
   onboardingAnswers?: Prisma.JsonNullableFilter<"User">
   hasCompletedOnboarding?: Prisma.BoolFilter<"User"> | boolean
-  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   academicGroupId?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -312,10 +312,10 @@ export type UserOrderByWithAggregationInput = {
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
   groupRole?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPasswordSetupComplete?: Prisma.SortOrder
   studentId?: Prisma.SortOrderInput | Prisma.SortOrder
   onboardingAnswers?: Prisma.SortOrderInput | Prisma.SortOrder
   hasCompletedOnboarding?: Prisma.SortOrder
-  mustChangePassword?: Prisma.SortOrder
   academicGroupId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -335,10 +335,10 @@ export type UserScalarWhereWithAggregatesInput = {
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   groupRole?: Prisma.EnumGroupRoleNullableWithAggregatesFilter<"User"> | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   studentId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   onboardingAnswers?: Prisma.JsonNullableWithAggregatesFilter<"User">
   hasCompletedOnboarding?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
-  mustChangePassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   academicGroupId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -352,10 +352,10 @@ export type UserCreateInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   academicGroup?: Prisma.AcademicGroupCreateNestedOneWithoutStudentsInput
@@ -373,10 +373,10 @@ export type UserUncheckedCreateInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -394,10 +394,10 @@ export type UserUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicGroup?: Prisma.AcademicGroupUpdateOneWithoutStudentsNestedInput
@@ -415,10 +415,10 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -436,10 +436,10 @@ export type UserCreateManyInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -453,10 +453,10 @@ export type UserUpdateManyMutationInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -469,10 +469,10 @@ export type UserUncheckedUpdateManyInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -496,10 +496,10 @@ export type UserCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
   groupRole?: Prisma.SortOrder
+  isPasswordSetupComplete?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   onboardingAnswers?: Prisma.SortOrder
   hasCompletedOnboarding?: Prisma.SortOrder
-  mustChangePassword?: Prisma.SortOrder
   academicGroupId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -513,9 +513,9 @@ export type UserMaxOrderByAggregateInput = {
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
   groupRole?: Prisma.SortOrder
+  isPasswordSetupComplete?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   hasCompletedOnboarding?: Prisma.SortOrder
-  mustChangePassword?: Prisma.SortOrder
   academicGroupId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -529,9 +529,9 @@ export type UserMinOrderByAggregateInput = {
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
   groupRole?: Prisma.SortOrder
+  isPasswordSetupComplete?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   hasCompletedOnboarding?: Prisma.SortOrder
-  mustChangePassword?: Prisma.SortOrder
   academicGroupId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -660,10 +660,10 @@ export type UserCreateWithoutAcademicGroupInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
@@ -680,10 +680,10 @@ export type UserUncheckedCreateWithoutAcademicGroupInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
@@ -729,10 +729,10 @@ export type UserScalarWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   groupRole?: Prisma.EnumGroupRoleNullableFilter<"User"> | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFilter<"User"> | boolean
   studentId?: Prisma.StringNullableFilter<"User"> | string | null
   onboardingAnswers?: Prisma.JsonNullableFilter<"User">
   hasCompletedOnboarding?: Prisma.BoolFilter<"User"> | boolean
-  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   academicGroupId?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -746,10 +746,10 @@ export type UserCreateWithoutTaughtOfferingsInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   academicGroup?: Prisma.AcademicGroupCreateNestedOneWithoutStudentsInput
@@ -766,10 +766,10 @@ export type UserUncheckedCreateWithoutTaughtOfferingsInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -802,10 +802,10 @@ export type UserUpdateWithoutTaughtOfferingsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicGroup?: Prisma.AcademicGroupUpdateOneWithoutStudentsNestedInput
@@ -822,10 +822,10 @@ export type UserUncheckedUpdateWithoutTaughtOfferingsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -842,10 +842,10 @@ export type UserCreateWithoutEnrollmentsInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   academicGroup?: Prisma.AcademicGroupCreateNestedOneWithoutStudentsInput
@@ -862,10 +862,10 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -898,10 +898,10 @@ export type UserUpdateWithoutEnrollmentsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicGroup?: Prisma.AcademicGroupUpdateOneWithoutStudentsNestedInput
@@ -918,10 +918,10 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -938,10 +938,10 @@ export type UserCreateWithoutStartedSessionsInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   academicGroup?: Prisma.AcademicGroupCreateNestedOneWithoutStudentsInput
@@ -958,10 +958,10 @@ export type UserUncheckedCreateWithoutStartedSessionsInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -994,10 +994,10 @@ export type UserUpdateWithoutStartedSessionsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicGroup?: Prisma.AcademicGroupUpdateOneWithoutStudentsNestedInput
@@ -1014,10 +1014,10 @@ export type UserUncheckedUpdateWithoutStartedSessionsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1034,10 +1034,10 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   academicGroup?: Prisma.AcademicGroupCreateNestedOneWithoutStudentsInput
@@ -1054,10 +1054,10 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1090,10 +1090,10 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   academicGroup?: Prisma.AcademicGroupUpdateOneWithoutStudentsNestedInput
@@ -1110,10 +1110,10 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1130,10 +1130,10 @@ export type UserCreateManyAcademicGroupInput = {
   password: string
   role: $Enums.Role
   groupRole?: $Enums.GroupRole | null
+  isPasswordSetupComplete?: boolean
   studentId?: string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1146,10 +1146,10 @@ export type UserUpdateWithoutAcademicGroupInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
@@ -1166,10 +1166,10 @@ export type UserUncheckedUpdateWithoutAcademicGroupInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
@@ -1186,10 +1186,10 @@ export type UserUncheckedUpdateManyWithoutAcademicGroupInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   groupRole?: Prisma.NullableEnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole | null
+  isPasswordSetupComplete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onboardingAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hasCompletedOnboarding?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1260,10 +1260,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   role?: boolean
   groupRole?: boolean
+  isPasswordSetupComplete?: boolean
   studentId?: boolean
   onboardingAnswers?: boolean
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1283,10 +1283,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   role?: boolean
   groupRole?: boolean
+  isPasswordSetupComplete?: boolean
   studentId?: boolean
   onboardingAnswers?: boolean
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1301,10 +1301,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   role?: boolean
   groupRole?: boolean
+  isPasswordSetupComplete?: boolean
   studentId?: boolean
   onboardingAnswers?: boolean
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1319,16 +1319,16 @@ export type UserSelectScalar = {
   password?: boolean
   role?: boolean
   groupRole?: boolean
+  isPasswordSetupComplete?: boolean
   studentId?: boolean
   onboardingAnswers?: boolean
   hasCompletedOnboarding?: boolean
-  mustChangePassword?: boolean
   academicGroupId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "password" | "role" | "groupRole" | "studentId" | "onboardingAnswers" | "hasCompletedOnboarding" | "mustChangePassword" | "academicGroupId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "password" | "role" | "groupRole" | "isPasswordSetupComplete" | "studentId" | "onboardingAnswers" | "hasCompletedOnboarding" | "academicGroupId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   academicGroup?: boolean | Prisma.User$academicGroupArgs<ExtArgs>
   enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
@@ -1361,10 +1361,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     password: string
     role: $Enums.Role
     groupRole: $Enums.GroupRole | null
+    isPasswordSetupComplete: boolean
     studentId: string | null
     onboardingAnswers: runtime.JsonValue | null
     hasCompletedOnboarding: boolean
-    mustChangePassword: boolean
     academicGroupId: string | null
     createdAt: Date
     updatedAt: Date
@@ -1803,10 +1803,10 @@ export interface UserFieldRefs {
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly groupRole: Prisma.FieldRef<"User", 'GroupRole'>
+  readonly isPasswordSetupComplete: Prisma.FieldRef<"User", 'Boolean'>
   readonly studentId: Prisma.FieldRef<"User", 'String'>
   readonly onboardingAnswers: Prisma.FieldRef<"User", 'Json'>
   readonly hasCompletedOnboarding: Prisma.FieldRef<"User", 'Boolean'>
-  readonly mustChangePassword: Prisma.FieldRef<"User", 'Boolean'>
   readonly academicGroupId: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>

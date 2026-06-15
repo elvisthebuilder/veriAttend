@@ -223,7 +223,7 @@ export default function OnboardingContainer() {
         />
       )}
 
-      <div className="mt-5 lg:mt-10 flex items-center justify-between border-t border-border/60 dark:border-slate-800/60 pt-6 gap-4">
+      {/* <div className="mt-5 lg:mt-10 flex items-center justify-between border-t border-border/60 dark:border-slate-800/60 pt-6 gap-4">
         {step === "studentGroup" ? (
           <div className="flex items-center gap-3">
             <button
@@ -250,22 +250,6 @@ export default function OnboardingContainer() {
             </button>
           </div>
         ) : (
-          // (
-          //   (selectedRole === "lecturer" || selectedRole === "administrator") && (
-          //     <button
-          //       type="button"
-          //       disabled={step === "role" ? !selectedRole : !selectedGroupRole}
-          //       onClick={() => handleContinue("login")}
-          //       className="px-4 py-2.5 border border-border/80 text-muted-foreground hover:text-foreground rounded-xl text-sm font-medium hover:bg-accent transition-all flex items-center gap-2 cursor-pointer"
-          //     >
-          //       Login
-          //       <ArrowRight
-          //         size={15}
-          //         className="group-hover:translate-x-0.5 transition-transform"
-          //       />
-          //     </button>
-          //   )
-          // )
           ""
         )}
 
@@ -284,6 +268,64 @@ export default function OnboardingContainer() {
             size={15}
             className="group-hover:translate-x-0.5 transition-transform"
           />
+        </button>
+      </div> */}
+      <div className="mt-5 lg:mt-10 flex items-center justify-between border-t border-border/60 dark:border-slate-800/60 pt-6 gap-4 w-full">
+        <div className="flex items-center gap-3">
+          {step === "studentGroup" && (
+            <button
+              type="button"
+              onClick={handleGoBack}
+              className="px-4 py-2.5 border border-border/80 text-muted-foreground hover:text-foreground rounded-xl text-sm font-medium hover:bg-accent transition-all flex items-center gap-2 cursor-pointer"
+            >
+              <ArrowLeft size={14} />
+              Go Back
+            </button>
+          )}
+          {step === "studentGroup" && (
+            <button
+              type="button"
+              disabled={!selectedGroupRole}
+              onClick={() => handleContinue("login")}
+              className="px-4 py-2.5 border border-border/80 bg-background hover:bg-accent text-foreground rounded-xl text-sm font-medium transition-all flex items-center gap-2 cursor-pointer"
+            >
+              Sign In
+            </button>
+          )}
+        </div>
+
+        <button
+          type="button"
+          disabled={step === "role" ? !selectedRole : !selectedGroupRole}
+          onClick={() => handleContinue("signup")}
+          className="w-full sm:w-auto ml-auto px-6 py-2.5 bg-primary hover:bg-primary/95 text-primary-foreground font-medium text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 group cursor-pointer"
+        >
+          {/* Dynamic contextual text adjustments */}
+          {step === "role" && selectedRole !== "student" ? (
+            <>
+              Continue to Sign In
+              <ArrowRight
+                size={15}
+                className="group-hover:translate-x-0.5 transition-transform"
+              />
+            </>
+          ) : step === "studentGroup" ? (
+            <>
+              Create Student Account
+              <ArrowRight
+                size={15}
+                className="group-hover:translate-x-0.5 transition-transform"
+              />
+            </>
+          ) : (
+            <>
+              Next Step
+              <ArrowRight
+                size={15}
+                className="group-hover:translate-x-0.5 transition-transform"
+              />
+            </>
+          )}
         </button>
       </div>
     </div>

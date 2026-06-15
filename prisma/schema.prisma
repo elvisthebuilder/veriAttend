@@ -106,12 +106,12 @@ model User {
 
   groupRole GroupRole?
 
+  isPasswordSetupComplete Boolean @default(false)
+
   studentId String? @unique
 
   onboardingAnswers      Json?
   hasCompletedOnboarding Boolean @default(false)
-
-  mustChangePassword Boolean @default(false)
 
   academicGroupId String?
   academicGroup   AcademicGroup? @relation(fields: [academicGroupId], references: [id])

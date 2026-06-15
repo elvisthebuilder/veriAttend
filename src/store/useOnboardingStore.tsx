@@ -29,7 +29,12 @@ export const useOnboardingStore = create<OnboardingState>()(
       setSelectedGroupRole: (groupRole) =>
         set({ selectedGroupRole: groupRole }),
 
-      resetState: () => set({ capturedAnswers: {}, selectedRole: null }),
+      resetState: () =>
+        set({
+          capturedAnswers: {},
+          selectedRole: null,
+          selectedGroupRole: null,
+        }),
     }),
     {
       name: "onboarding-cache",

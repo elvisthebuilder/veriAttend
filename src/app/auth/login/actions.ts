@@ -21,7 +21,7 @@ export async function logInUser(formData: FormData) {
     await signIn("credentials", {
       email: email.toLowerCase(),
       password: password,
-      redirectTo: "/dashboard/",
+      redirect: false,
     });
     return { success: true };
   } catch (error) {

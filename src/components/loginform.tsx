@@ -10,21 +10,22 @@ import {
   ShieldCheck,
   GraduationCap,
 } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { logInUser } from "@/app/auth/login/actions";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function LoginForm() {
   const [isPending, startTransition] = useTransition();
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   // locate users role and group role
   const searchParams = useSearchParams();
   const urlRole = searchParams.get("role");
   const urlGroupRole = searchParams.get("groupRole");
 
-  // Form states matching standard data requirements
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -38,17 +39,17 @@ export default function LoginForm() {
       return;
     }
 
-    // 1. Target the actual native HTML elements inside the form wrapper
+    // Target the actual native HTML elements inside the form wrapper
     const htmlForm = e.currentTarget;
     const nativeElements = new FormData(htmlForm);
     const extractedStudentId = nativeElements.get("studentId") as string | null;
 
-    // 2. Build the final payload cleanly
+    // Build the final payload cleanly
     const formData = new FormData();
     formData.append("email", email);
     formData.append("password", password);
 
-    // 3. Forward search parameter state definitions to your backend logic
+    // Forward search parameter state definitions to your backend logic
     if (urlRole) formData.append("role", urlRole);
     if (urlGroupRole) formData.append("groupRole", urlGroupRole);
     if (extractedStudentId) formData.append("studentId", extractedStudentId);
@@ -71,6 +72,27 @@ export default function LoginForm() {
         if (result && !result.success) {
           setError(result.error || "Login failed.");
         }
+
+        const sessionRes = await fetch("/api/auth/session");
+        const session = await sessionRes.json();
+
+        const userRole = session?.user?.role;
+        // const userGroupRole = session?.user?.GroupRole;
+        const hasCompletedOnboarding = session?.user?.hasCompletedOnboarding;
+
+        if (userRole === "ADMIN") {
+          router.push("/dashboard/admin");
+        } else if (userRole === "LECTURER") {
+          // If a lecturer has not completed their onboarding questions yet send them to the question route
+          if (!hasCompletedOnboarding) {
+            router.push("/onboarding/questions");
+          } else {
+            router.push("/dashboard/lecturer");
+          }
+        } else {
+          router.push("/dashboard/student");
+        }
+        router.refresh();
       } catch (error) {
         setError("An unexpected connection error occurred.");
         console.error("Login submission layout failure:", error);
@@ -87,7 +109,6 @@ export default function LoginForm() {
 
   return (
     <div className="w-full max-w-md p-8 bg-card border border-border/50 rounded-2xl shadow-xl shadow-foreground/[0.02]">
-      {/* Header Branding Section */}
       <div className="flex flex-col items-center text-center mb-8">
         <div className="relative w-14 h-14 mb-4 animate-fade-in select-none">
           <Image
@@ -103,17 +124,12 @@ export default function LoginForm() {
           Enter your credentials to access your system workspace
         </p>
       </div>
-
-      {/* Structural Error Banner Display */}
       {error && (
         <div className="p-3.5 mb-5 bg-destructive/10 border border-destructive/20 text-destructive text-xs font-medium rounded-xl animate-fade-in">
           {error}
         </div>
       )}
-
-      {/* Primary Credentials Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Email Address Input Block */}
         <div className="space-y-1.5">
           <label
             htmlFor="email"
@@ -136,8 +152,6 @@ export default function LoginForm() {
             />
           </div>
         </div>
-
-        {/* Password Input Block */}
         <div className="space-y-1.5">
           <div className="flex justify-between items-center">
             <label
@@ -209,8 +223,6 @@ export default function LoginForm() {
             </div>
           </div>
         )}
-
-        {/* Action Submit Control Button */}
         <button
           type="submit"
           disabled={isPending}
@@ -227,16 +239,28 @@ export default function LoginForm() {
         </button>
       </form>
 
-      {/* Bottom Layout Navigation Router Anchor */}
-      <div className="mt-6 text-center text-xs text-muted-foreground">
-        Don&apos;t have an account?{" "}
-        <a
-          href="/auth/signup"
-          className="font-semibold text-primary hover:underline focus:outline-hidden"
-        >
-          Create an account
-        </a>
-      </div>
+      {urlRole === "student" && (
+        <div className="mt-6 text-center text-xs text-muted-foreground">
+          Don&apos;t have an account?{" "}
+          <a
+            href="/auth/signup"
+            className="font-semibold text-primary hover:underline focus:outline-hidden"
+          >
+            Create an account
+          </a>
+        </div>
+      )}
+
+      {urlRole === "lecturer" && (
+        <div className="text-center mt-4">
+          <Link
+            href="/auth/recreate-password"
+            className="text-xs text-muted-foreground hover:text-primary transition-colors underline underline-offset-4"
+          >
+            First-time lecturer? Initialize or recreate your password here
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
