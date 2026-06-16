@@ -19,22 +19,45 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
+        role: { label: "Role", type: "role" },
+        groupRole: { label: "Group Role", type: "groupRole" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null;
+        const email = credentials.email as string;
+        const password = credentials.password as string;
+        const selectedRole = credentials.role as string;
+        const selectedGroupRole = credentials.groupRole as string;
 
         const user = await prisma.user.findUnique({
-          where: { email: (credentials.email as string).toLowerCase() },
+          where: { email: email.toLowerCase() },
         });
 
-        if (!user || !user.password) return null;
+        if (!user) {
+          throw new Error("User not found");
+        }
 
-        // verify password match
-        const isValid = await bcryptjs.compare(
-          credentials.password as string,
-          user.password,
-        );
-        if (!isValid) return null;
+        const validPassword = await bcryptjs.compare(password, user.password);
+
+        if (!validPassword) {
+          throw new Error("Invalid password");
+        }
+
+        // Role validation
+        if (
+          selectedRole &&
+          user.role.toUpperCase() !== selectedRole.toUpperCase()
+        ) {
+          throw new Error(`This account belongs to ${user.role}`);
+        }
+
+        // Student group role validation
+        if (
+          user.role.toUpperCase() === "STUDENT" &&
+          selectedGroupRole &&
+          user.groupRole?.toUpperCase() !== selectedGroupRole.toUpperCase()
+        ) {
+          throw new Error(`This account belongs to ${user.groupRole}`);
+        }
 
         // return all fields to populate the pipeline
         return {
@@ -60,7 +83,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       // First, let the standard configuration apply base token properties
       const token = await authConfig.callbacks.jwt(params);
 
-      const { trigger, session } = params;
+      const { trigger } = params;
 
       // Second, if it's an update trigger, run the deep Prisma database validation pass
       if (trigger === "update" && token?.id) {
