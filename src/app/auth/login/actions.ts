@@ -9,6 +9,9 @@ export async function logInUser(formData: FormData) {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
 
+    const role = formData.get("role") as string | null;
+    const groupRole = formData.get("groupRole") as string | null;
+
     // handle error inputs from users
     if (!email || !password) {
       return {
@@ -21,21 +24,29 @@ export async function logInUser(formData: FormData) {
     await signIn("credentials", {
       email: email.toLowerCase(),
       password: password,
+      role: role || "",
+      groupRole: groupRole || "",
       redirect: false,
     });
     return { success: true };
   } catch (error) {
     if (error instanceof AuthError) {
-      switch (error.type) {
-        case "CredentialsSignin":
-          return { success: false, error: "Invalid email or password." };
-        default:
-          return {
-            success: false,
-            error: "Something went wrong during login.",
-          };
+      if (error instanceof AuthError) {
+        // Catch the custom errors thrown in your authorize function
+        if (error.cause?.err instanceof Error) {
+          return { success: false, error: error.cause.err.message };
+        }
+        switch (error.type) {
+          case "CredentialsSignin":
+            return { success: false, error: "Invalid email or password." };
+          default:
+            return {
+              success: false,
+              error: "Something went wrong during login.",
+            };
+        }
       }
+      throw error;
     }
-    throw error;
   }
 }

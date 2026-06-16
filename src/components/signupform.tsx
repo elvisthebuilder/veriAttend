@@ -363,10 +363,10 @@ export default function SignUpForm({
 
             <div className="space-y-1.5">
               <label
-                htmlFor="courseId"
+                htmlFor="programId"
                 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               >
-                Select your Preferred Course
+                Select your Preferred Program
               </label>
               <div className="relative">
                 <BookOpen
@@ -374,15 +374,15 @@ export default function SignUpForm({
                   size={16}
                 />
                 <select
-                  id="courseId"
-                  name="courseId"
+                  id="programId"
+                  name="programId"
                   required
                   value={selectedProgramId}
                   onChange={(e) => setSelectedProgramId(e.target.value)}
                   className={selectStyles}
                   disabled={!selectedDepartmentId || isPending}
                 >
-                  <option value="">Select your Course</option>
+                  <option value="">Select your Program</option>
                   {programs
                     .filter((prg) => prg.departmentId === selectedDepartmentId)
                     .map((prg) => (

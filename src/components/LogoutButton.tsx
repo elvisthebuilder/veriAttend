@@ -8,11 +8,17 @@ export default function LogoutButton() {
   const resetOnboarding = useOnboardingStore((state) => state.resetState);
 
   const handleLogout = async () => {
-    console.log(
-      "🧹 Flushing local cache data fields to prevent cross-profile contamination.",
-    );
-    resetOnboarding();
-    await signOut({ callbackUrl: "/onboarding" });
+    try {
+      console.log("🧹 Clearing onboarding cache before logout.");
+
+      resetOnboarding();
+
+      await signOut({
+        callbackUrl: "/onboarding",
+      });
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
   };
 
   return (
