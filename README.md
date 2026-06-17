@@ -8,6 +8,25 @@ VeriAttend is a smart digital attendance management system designed to replace t
 traditional paper-based method with a secure, reliable, and automated platform for
 managing both student and lecturer attendance.
 
+### Home Board Image Dark and Light Mode
+
+![darkMode](<public/veriAttend-images/Screenshot 2026-06-17 at 10.04.33 PM.png>)
+![lightMode](<public/veriAttend-images/Screenshot 2026-06-17 at 9.59.56 PM.png>)
+
+### Users categories and their roles: Member, Main Rep, Assistant Rep
+
+![darkMode](<public/veriAttend-images/Screenshot 2026-06-17 at 10.00.05 PM.png>)
+
+### Users answers on the onboarding questions base their roles: Student, Lecturer, Administrator
+
+![darkMode](<public/veriAttend-images/Screenshot 2026-06-17 at 9.59.23 PM.png>)
+![darkMode](<public/veriAttend-images/Screenshot 2026-06-17 at 9.58.53 PM.png>)
+![darkMode](<public/veriAttend-images/Screenshot 2026-06-17 at 9.58.06 PM.png>)
+
+### Success Page after completing the onboarding questions
+
+![darkMode](<public/veriAttend-images/Screenshot 2026-06-17 at 9.58.19 PM.png>)
+
 ## Problem Statement
 
 • Loss or damage of attendance sheets
