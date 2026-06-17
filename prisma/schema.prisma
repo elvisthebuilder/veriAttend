@@ -61,6 +61,8 @@ model Program {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@unique([name, departmentId])
 }
 
 model AcademicGroup {
