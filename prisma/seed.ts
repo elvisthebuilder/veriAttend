@@ -119,6 +119,57 @@ const main = async () => {
     }
   }
 
+  // 1. Fetch your existing structure IDs from your database
+  const institution = await prisma.institution.findFirst({
+    where: { shortName: "GCTU" },
+  });
+
+  const department = await prisma.department.findFirst({
+    where: { name: "Department of Informatics" },
+  });
+
+  const program = await prisma.program.findFirst({
+    where: { name: { contains: "Biomedical Engineering" } },
+  });
+
+  if (!institution || !department || !program) {
+    console.error(
+      "Pre-requisite structure data missing. Seed institutions first!",
+    );
+    return;
+  }
+
+  // Define your collection of valid whitelisted student IDs
+  const studentIdsToWhitelist = ["2425402399", "2425402332", "2425402380"];
+
+  console.log(
+    `Starting matrix allocation for ${studentIdsToWhitelist.length} students...`,
+  );
+
+  // Loop through each ID to safely seed or update them in the database matrix
+  for (const studentId of studentIdsToWhitelist) {
+    const preEnrolled = await prisma.preEnrolledStudent.upsert({
+      where: { studentId: studentId },
+      update: {
+        // Keep structural alignment identical in case your base IDs shifted
+        institutionId: institution.id,
+        departmentId: department.id,
+        programId: program.id,
+      },
+      create: {
+        studentId: studentId,
+        institutionId: institution.id,
+        departmentId: department.id,
+        programId: program.id,
+        isRegistered: false,
+      },
+    });
+
+    console.log(
+      `Whitelisted: ${preEnrolled.studentId} -> ${institution.shortName} (${department.name})`,
+    );
+  }
+
   console.log("All seeding processes completed successfully!");
 };
 

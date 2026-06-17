@@ -22,7 +22,7 @@ export async function signUpUser(formData: FormData) {
     const groupRole = (formData.get("groupRole") as string) || "STUDENT";
 
     const studentId = formData.get("studentId") as string | null;
-    const academicGroupId = formData.get("academicGroup") as string | null;
+    const academicGroupId = formData.get("academicGroupId") as string | null;
 
     // Handle error input mistakes from users
     if (!firstName || !lastName || !email || !password || !confirmPassword) {
@@ -50,8 +50,38 @@ export async function signUpUser(formData: FormData) {
       };
     }
 
+    // Backend Air-Tight Gatekeeper Validation for Students
+    if (role.toLowerCase() === "student") {
+      if (!studentId || !studentId.trim()) {
+        return {
+          success: false,
+          error: "A valid Student Identification Number is required.",
+        };
+      }
+
+      const whitelistRecord = await prisma.preEnrolledStudent.findUnique({
+        where: { studentId: studentId.trim() },
+      });
+
+      if (!whitelistRecord) {
+        return {
+          success: false,
+          error: "Student ID not recognized by the institution roster.",
+        };
+      }
+
+      if (whitelistRecord.isRegistered) {
+        return {
+          success: false,
+          error: "An account has already been registered with this Student ID.",
+        };
+      }
+    }
+
     // To hash the password safely using the edge-safe runtime package
     const hashedPassword = await bcryptjs.hash(password, 10);
+
+    // validate the student Id
 
     // To help build up a dynamic payload based on user roles
     const userDataPayload: any = {
@@ -79,6 +109,17 @@ export async function signUpUser(formData: FormData) {
     await prisma.user.create({
       data: userDataPayload,
     });
+
+    // Flip the whitelist tracking state flag to prevent multi-account mapping
+    if (role.toLowerCase() === "student" && studentId) {
+      await prisma.preEnrolledStudent.update({
+        where: { studentId: studentId.trim() },
+        data: { isRegistered: true },
+      });
+      console.log(
+        `Whitelist locked down for registered student ID: ${studentId}`,
+      );
+    }
 
     await signIn("credentials", {
       email: email.toLowerCase(),

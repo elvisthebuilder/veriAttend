@@ -193,6 +193,7 @@ export type DepartmentWhereInput = {
   institution?: Prisma.XOR<Prisma.InstitutionScalarRelationFilter, Prisma.InstitutionWhereInput>
   programs?: Prisma.ProgramListRelationFilter
   groups?: Prisma.AcademicGroupListRelationFilter
+  preEnrolledStudents?: Prisma.PreEnrolledStudentListRelationFilter
 }
 
 export type DepartmentOrderByWithRelationInput = {
@@ -205,6 +206,7 @@ export type DepartmentOrderByWithRelationInput = {
   institution?: Prisma.InstitutionOrderByWithRelationInput
   programs?: Prisma.ProgramOrderByRelationAggregateInput
   groups?: Prisma.AcademicGroupOrderByRelationAggregateInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentOrderByRelationAggregateInput
 }
 
 export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
@@ -221,6 +223,7 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   institution?: Prisma.XOR<Prisma.InstitutionScalarRelationFilter, Prisma.InstitutionWhereInput>
   programs?: Prisma.ProgramListRelationFilter
   groups?: Prisma.AcademicGroupListRelationFilter
+  preEnrolledStudents?: Prisma.PreEnrolledStudentListRelationFilter
 }, "id" | "institutionId_code">
 
 export type DepartmentOrderByWithAggregationInput = {
@@ -256,6 +259,7 @@ export type DepartmentCreateInput = {
   institution: Prisma.InstitutionCreateNestedOneWithoutDepartmentsInput
   programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
   groups?: Prisma.AcademicGroupCreateNestedManyWithoutDepartmentInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateInput = {
@@ -267,6 +271,7 @@ export type DepartmentUncheckedCreateInput = {
   updatedAt?: Date | string
   programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
   groups?: Prisma.AcademicGroupUncheckedCreateNestedManyWithoutDepartmentInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUpdateInput = {
@@ -278,6 +283,7 @@ export type DepartmentUpdateInput = {
   institution?: Prisma.InstitutionUpdateOneRequiredWithoutDepartmentsNestedInput
   programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
   groups?: Prisma.AcademicGroupUpdateManyWithoutDepartmentNestedInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateInput = {
@@ -289,6 +295,7 @@ export type DepartmentUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
   groups?: Prisma.AcademicGroupUncheckedUpdateManyWithoutDepartmentNestedInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyInput = {
@@ -441,6 +448,20 @@ export type DepartmentUpdateOneWithoutGroupsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutGroupsInput, Prisma.DepartmentUpdateWithoutGroupsInput>, Prisma.DepartmentUncheckedUpdateWithoutGroupsInput>
 }
 
+export type DepartmentCreateNestedOneWithoutPreEnrolledStudentsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutPreEnrolledStudentsInput, Prisma.DepartmentUncheckedCreateWithoutPreEnrolledStudentsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutPreEnrolledStudentsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutPreEnrolledStudentsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutPreEnrolledStudentsInput, Prisma.DepartmentUncheckedCreateWithoutPreEnrolledStudentsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutPreEnrolledStudentsInput
+  upsert?: Prisma.DepartmentUpsertWithoutPreEnrolledStudentsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutPreEnrolledStudentsInput, Prisma.DepartmentUpdateWithoutPreEnrolledStudentsInput>, Prisma.DepartmentUncheckedUpdateWithoutPreEnrolledStudentsInput>
+}
+
 export type DepartmentCreateWithoutInstitutionInput = {
   id?: string
   name: string
@@ -449,6 +470,7 @@ export type DepartmentCreateWithoutInstitutionInput = {
   updatedAt?: Date | string
   programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
   groups?: Prisma.AcademicGroupCreateNestedManyWithoutDepartmentInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutInstitutionInput = {
@@ -459,6 +481,7 @@ export type DepartmentUncheckedCreateWithoutInstitutionInput = {
   updatedAt?: Date | string
   programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
   groups?: Prisma.AcademicGroupUncheckedCreateNestedManyWithoutDepartmentInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutInstitutionInput = {
@@ -507,6 +530,7 @@ export type DepartmentCreateWithoutProgramsInput = {
   updatedAt?: Date | string
   institution: Prisma.InstitutionCreateNestedOneWithoutDepartmentsInput
   groups?: Prisma.AcademicGroupCreateNestedManyWithoutDepartmentInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutProgramsInput = {
@@ -517,6 +541,7 @@ export type DepartmentUncheckedCreateWithoutProgramsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   groups?: Prisma.AcademicGroupUncheckedCreateNestedManyWithoutDepartmentInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutProgramsInput = {
@@ -543,6 +568,7 @@ export type DepartmentUpdateWithoutProgramsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   institution?: Prisma.InstitutionUpdateOneRequiredWithoutDepartmentsNestedInput
   groups?: Prisma.AcademicGroupUpdateManyWithoutDepartmentNestedInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutProgramsInput = {
@@ -553,6 +579,7 @@ export type DepartmentUncheckedUpdateWithoutProgramsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   groups?: Prisma.AcademicGroupUncheckedUpdateManyWithoutDepartmentNestedInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutGroupsInput = {
@@ -563,6 +590,7 @@ export type DepartmentCreateWithoutGroupsInput = {
   updatedAt?: Date | string
   institution: Prisma.InstitutionCreateNestedOneWithoutDepartmentsInput
   programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutGroupsInput = {
@@ -573,6 +601,7 @@ export type DepartmentUncheckedCreateWithoutGroupsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutGroupsInput = {
@@ -599,6 +628,7 @@ export type DepartmentUpdateWithoutGroupsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   institution?: Prisma.InstitutionUpdateOneRequiredWithoutDepartmentsNestedInput
   programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutGroupsInput = {
@@ -609,6 +639,67 @@ export type DepartmentUncheckedUpdateWithoutGroupsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutPreEnrolledStudentsInput = {
+  id?: string
+  name: string
+  code: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  institution: Prisma.InstitutionCreateNestedOneWithoutDepartmentsInput
+  programs?: Prisma.ProgramCreateNestedManyWithoutDepartmentInput
+  groups?: Prisma.AcademicGroupCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutPreEnrolledStudentsInput = {
+  id?: string
+  name: string
+  code: string
+  institutionId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  programs?: Prisma.ProgramUncheckedCreateNestedManyWithoutDepartmentInput
+  groups?: Prisma.AcademicGroupUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutPreEnrolledStudentsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutPreEnrolledStudentsInput, Prisma.DepartmentUncheckedCreateWithoutPreEnrolledStudentsInput>
+}
+
+export type DepartmentUpsertWithoutPreEnrolledStudentsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutPreEnrolledStudentsInput, Prisma.DepartmentUncheckedUpdateWithoutPreEnrolledStudentsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutPreEnrolledStudentsInput, Prisma.DepartmentUncheckedCreateWithoutPreEnrolledStudentsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutPreEnrolledStudentsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutPreEnrolledStudentsInput, Prisma.DepartmentUncheckedUpdateWithoutPreEnrolledStudentsInput>
+}
+
+export type DepartmentUpdateWithoutPreEnrolledStudentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  institution?: Prisma.InstitutionUpdateOneRequiredWithoutDepartmentsNestedInput
+  programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
+  groups?: Prisma.AcademicGroupUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutPreEnrolledStudentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
+  groups?: Prisma.AcademicGroupUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyInstitutionInput = {
@@ -627,6 +718,7 @@ export type DepartmentUpdateWithoutInstitutionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   programs?: Prisma.ProgramUpdateManyWithoutDepartmentNestedInput
   groups?: Prisma.AcademicGroupUpdateManyWithoutDepartmentNestedInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutInstitutionInput = {
@@ -637,6 +729,7 @@ export type DepartmentUncheckedUpdateWithoutInstitutionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   programs?: Prisma.ProgramUncheckedUpdateManyWithoutDepartmentNestedInput
   groups?: Prisma.AcademicGroupUncheckedUpdateManyWithoutDepartmentNestedInput
+  preEnrolledStudents?: Prisma.PreEnrolledStudentUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateManyWithoutInstitutionInput = {
@@ -655,11 +748,13 @@ export type DepartmentUncheckedUpdateManyWithoutInstitutionInput = {
 export type DepartmentCountOutputType = {
   programs: number
   groups: number
+  preEnrolledStudents: number
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   programs?: boolean | DepartmentCountOutputTypeCountProgramsArgs
   groups?: boolean | DepartmentCountOutputTypeCountGroupsArgs
+  preEnrolledStudents?: boolean | DepartmentCountOutputTypeCountPreEnrolledStudentsArgs
 }
 
 /**
@@ -686,6 +781,13 @@ export type DepartmentCountOutputTypeCountGroupsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.AcademicGroupWhereInput
 }
 
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountPreEnrolledStudentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PreEnrolledStudentWhereInput
+}
+
 
 export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -697,6 +799,7 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   institution?: boolean | Prisma.InstitutionDefaultArgs<ExtArgs>
   programs?: boolean | Prisma.Department$programsArgs<ExtArgs>
   groups?: boolean | Prisma.Department$groupsArgs<ExtArgs>
+  preEnrolledStudents?: boolean | Prisma.Department$preEnrolledStudentsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
@@ -734,6 +837,7 @@ export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   institution?: boolean | Prisma.InstitutionDefaultArgs<ExtArgs>
   programs?: boolean | Prisma.Department$programsArgs<ExtArgs>
   groups?: boolean | Prisma.Department$groupsArgs<ExtArgs>
+  preEnrolledStudents?: boolean | Prisma.Department$preEnrolledStudentsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -749,6 +853,7 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     institution: Prisma.$InstitutionPayload<ExtArgs>
     programs: Prisma.$ProgramPayload<ExtArgs>[]
     groups: Prisma.$AcademicGroupPayload<ExtArgs>[]
+    preEnrolledStudents: Prisma.$PreEnrolledStudentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1154,6 +1259,7 @@ export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runti
   institution<T extends Prisma.InstitutionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstitutionDefaultArgs<ExtArgs>>): Prisma.Prisma__InstitutionClient<runtime.Types.Result.GetResult<Prisma.$InstitutionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   programs<T extends Prisma.Department$programsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$programsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   groups<T extends Prisma.Department$groupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  preEnrolledStudents<T extends Prisma.Department$preEnrolledStudentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$preEnrolledStudentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PreEnrolledStudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1635,6 +1741,30 @@ export type Department$groupsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.AcademicGroupScalarFieldEnum | Prisma.AcademicGroupScalarFieldEnum[]
+}
+
+/**
+ * Department.preEnrolledStudents
+ */
+export type Department$preEnrolledStudentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PreEnrolledStudent
+   */
+  select?: Prisma.PreEnrolledStudentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PreEnrolledStudent
+   */
+  omit?: Prisma.PreEnrolledStudentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PreEnrolledStudentInclude<ExtArgs> | null
+  where?: Prisma.PreEnrolledStudentWhereInput
+  orderBy?: Prisma.PreEnrolledStudentOrderByWithRelationInput | Prisma.PreEnrolledStudentOrderByWithRelationInput[]
+  cursor?: Prisma.PreEnrolledStudentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PreEnrolledStudentScalarFieldEnum | Prisma.PreEnrolledStudentScalarFieldEnum[]
 }
 
 /**

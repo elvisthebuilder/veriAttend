@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import {
   ArrowLeft,
   UserPlus,
@@ -15,6 +15,7 @@ import {
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { signUpUser } from "@/app/auth/signup/actions";
+import { verifyStudentIdPlacement } from "@/action";
 
 interface SignUpFormProps {
   institutions: {
@@ -53,13 +54,84 @@ export default function SignUpForm({
   const [selectedDepartmentId, setSelectedDepartmentId] = useState("");
   const [selectedProgramId, setSelectedProgramId] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Inside your SignUp Form component
+  const [studentId, setStudentId] = useState("");
+  const [isValidating, setIsValidating] = useState(false);
+  const [verificationError, setVerificationError] = useState<string | null>(
+    null,
+  );
 
   const searchParams = useSearchParams();
   const urlRole = searchParams.get("role");
   const urlGroupRole = searchParams.get("groupRole");
 
+  useEffect(() => {
+    // If the user has typed an ID and selected everything, run validation automatically
+    if (
+      studentId.trim() &&
+      selectedInstitutionId &&
+      selectedDepartmentId &&
+      selectedProgramId
+    ) {
+      handleStudentIdBlur();
+    }
+  }, [selectedInstitutionId, selectedDepartmentId, selectedProgramId]);
+  // Runs whenever any dropdown option changes
+
+  const handleStudentIdBlur = async () => {
+    // Only validate if all required dropdown fields and the ID are filled out
+    if (
+      !studentId.trim().toLowerCase() ||
+      !selectedInstitutionId.trim().toLowerCase() ||
+      !selectedDepartmentId.trim().toLowerCase() ||
+      !selectedProgramId.trim().toLowerCase()
+    )
+      return;
+
+    setIsValidating(true);
+    setVerificationError(null);
+
+    try {
+      const result = await verifyStudentIdPlacement({
+        studentId,
+        institutionId: selectedInstitutionId,
+        departmentId: selectedDepartmentId,
+        programId: selectedProgramId,
+      });
+
+      if (!result.success) {
+        setVerificationError(result.error || "Student ID validation failed.");
+      }
+    } catch (err) {
+      setVerificationError("Could not connect to verification servers.");
+    } finally {
+      setIsValidating(false);
+    }
+  };
+
   const handleSubmit = (formData: FormData) => {
     setError(null);
+
+    if (verificationError) {
+      setError(
+        "Please resolve validation errors before creating your account.",
+      );
+      return;
+    }
+
+    // Manually verify and inject the tracking values into the submission stream
+    formData.set("studentId", studentId.trim());
+    formData.set("institutionId", selectedInstitutionId);
+    formData.set("departmentId", selectedDepartmentId);
+    formData.set("programId", selectedProgramId);
+
+    // Grab the value from the academic group select input manually
+    const groupSelect = document.getElementById(
+      "academicGroup",
+    ) as HTMLSelectElement | null;
+    if (groupSelect && groupSelect.value) {
+      formData.set("academicGroupId", groupSelect.value);
+    }
 
     startTransition(async () => {
       try {
@@ -206,7 +278,7 @@ export default function SignUpForm({
               type="email"
               required
               disabled={isPending}
-              placeholder="david.osei@university.edu"
+              placeholder="email@gmail.com"
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border/80 bg-card focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50 text-sm transition-all"
             />
           </div>
@@ -282,11 +354,31 @@ export default function SignUpForm({
                   name="studentId"
                   type="text"
                   required
-                  disabled={isPending}
+                  disabled={isPending || isValidating}
+                  value={studentId}
+                  onChange={(e) => {
+                    setStudentId(e.target.value);
+                    if (verificationError) setVerificationError(null);
+                  }}
+                  onBlur={handleStudentIdBlur}
                   placeholder="STU-2026-XXXX"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border/80 bg-card focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50 text-sm transition-all"
+                  className={`w-full pl-10 pr-4 py-2.5 rounded-xl border bg-card focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50 text-sm transition-all ${
+                    verificationError
+                      ? "border-destructive focus:border-destructive focus:ring-destructive/20"
+                      : "border-border/80"
+                  }`}
                 />
               </div>
+              {isValidating && (
+                <p className="text-[11px] font-medium text-muted-foreground/80 mt-1 animate-pulse">
+                  Verifying identity enrollment matrix placement...
+                </p>
+              )}
+              {verificationError && (
+                <p className="text-[11px] font-semibold text-destructive mt-1 animate-fade-in">
+                  ❌ {verificationError}
+                </p>
+              )}
             </div>
 
             <div className="space-y-1.5">
@@ -399,7 +491,7 @@ export default function SignUpForm({
 
             <div className="space-y-1.5">
               <label
-                htmlFor="academicGroup"
+                htmlFor="academicGroupId"
                 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               >
                 Student Group
@@ -410,8 +502,8 @@ export default function SignUpForm({
                   size={16}
                 />
                 <select
-                  id="academicGroup"
-                  name="academicGroup"
+                  id="academicGroupId"
+                  name="academicGroupId"
                   required
                   className={selectStyles}
                   disabled={!selectedProgramId || isPending}

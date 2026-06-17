@@ -43,6 +43,11 @@ export type AcademicGroup = Prisma.AcademicGroupModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model PreEnrolledStudent
+ * 
+ */
+export type PreEnrolledStudent = Prisma.PreEnrolledStudentModel
+/**
  * Model Course
  * 
  */
