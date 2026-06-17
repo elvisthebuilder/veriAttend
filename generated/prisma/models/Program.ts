@@ -211,6 +211,7 @@ export type ProgramOrderByWithRelationInput = {
 
 export type ProgramWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  name_departmentId?: Prisma.ProgramNameDepartmentIdCompoundUniqueInput
   AND?: Prisma.ProgramWhereInput | Prisma.ProgramWhereInput[]
   OR?: Prisma.ProgramWhereInput[]
   NOT?: Prisma.ProgramWhereInput | Prisma.ProgramWhereInput[]
@@ -223,7 +224,7 @@ export type ProgramWhereUniqueInput = Prisma.AtLeast<{
   courses?: Prisma.CourseListRelationFilter
   groups?: Prisma.AcademicGroupListRelationFilter
   preEnrolledStudents?: Prisma.PreEnrolledStudentListRelationFilter
-}, "id">
+}, "id" | "name_departmentId">
 
 export type ProgramOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -331,6 +332,11 @@ export type ProgramListRelationFilter = {
 
 export type ProgramOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ProgramNameDepartmentIdCompoundUniqueInput = {
+  name: string
+  departmentId: string
 }
 
 export type ProgramCountOrderByAggregateInput = {

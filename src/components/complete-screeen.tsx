@@ -1,10 +1,10 @@
 "use client";
 import { CheckCircle2, ArrowRight, LogIn, UserPlus } from "lucide-react";
 
-interface CompletionProps {
-  role: string;
-  answers: Record<number, string>;
-}
+// interface CompletionProps {
+//   role: string;
+//   answers: Record<number, string>;
+// }
 
 export default function CompleteScreen() {
   return (
