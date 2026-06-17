@@ -29,13 +29,13 @@ export default function CompleteScreen() {
         const role = updatedSession?.user?.role?.toLowerCase();
 
         router.replace(role ? `/dashboard/${role}` : "/dashboard");
-      }, 3000);
+      }, 2000);
     };
 
     syncSession();
     return () => {
       if (timer) {
-        clearInterval(timer);
+        clearTimeout(timer);
       }
     };
   }, [update, router]);
