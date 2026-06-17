@@ -21,6 +21,8 @@ model Institution {
 
   departments Department[]
 
+  preEnrolledStudents PreEnrolledStudent[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -34,8 +36,9 @@ model Department {
   institutionId String
   institution   Institution @relation(fields: [institutionId], references: [id])
 
-  programs      Program[]
-  groups  AcademicGroup[]
+  programs            Program[]
+  groups              AcademicGroup[]
+  preEnrolledStudents PreEnrolledStudent[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -44,21 +47,21 @@ model Department {
 }
 
 model Program {
-  id           String        @id @default(uuid())
-  name         String        // e.g., "BSc Computer Science"
-  shortName    String?        // e.g., "BSCCS"
-  
+  id        String  @id @default(uuid())
+  name      String // e.g., "BSc Computer Science"
+  shortName String? // e.g., "BSCCS"
+
   departmentId String
-  department   Department    @relation(fields: [departmentId], references: [id])
+  department   Department @relation(fields: [departmentId], references: [id])
 
-  courses      Course[]
-  groups       AcademicGroup[] // Academic groups (cohorts) now belong to the program!
+  courses Course[]
+  groups  AcademicGroup[] // Academic groups (cohorts) now belong to the program!
 
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  preEnrolledStudents PreEnrolledStudent[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
-
-
 
 model AcademicGroup {
   id String @id @default(uuid())
@@ -66,11 +69,11 @@ model AcademicGroup {
   name  String
   level Int
 
-  programId    String
-  program      Program         @relation(fields: [programId], references: [id])
+  programId String
+  program   Program @relation(fields: [programId], references: [id])
 
   departmentId String?
-  department   Department?      @relation(fields: [departmentId], references: [id])
+  department   Department? @relation(fields: [departmentId], references: [id])
 
   students  User[]
   offerings CourseOffering[]
@@ -128,22 +131,37 @@ model User {
   updatedAt DateTime @updatedAt
 }
 
+model PreEnrolledStudent {
+  id        String @id @default(cuid())
+  studentId String @unique
 
+  // Relations
+  institutionId String
+  institution   Institution @relation(fields: [institutionId], references: [id])
+
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+
+  programId String
+  program   Program @relation(fields: [programId], references: [id])
+
+  isRegistered Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
 
 model Course {
-  id          String           @id @default(uuid())
-  courseCode  String           @unique
+  id          String @id @default(uuid())
+  courseCode  String @unique
   courseName  String
   creditHours Int?
 
-  programId   String
-  program     Program          @relation(fields: [programId], references: [id])
+  programId String
+  program   Program @relation(fields: [programId], references: [id])
 
+  offerings CourseOffering[]
 
-  offerings   CourseOffering[]
-
-  createdAt   DateTime         @default(now())
-  updatedAt   DateTime         @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CourseOffering {
@@ -153,7 +171,7 @@ model CourseOffering {
   course   Course @relation(fields: [courseId], references: [id])
 
   lecturerId String
-  lecturer   User @relation("LecturerOfferings", fields: [lecturerId], references: [id])
+  lecturer   User   @relation("LecturerOfferings", fields: [lecturerId], references: [id])
 
   academicGroupId String
   academicGroup   AcademicGroup @relation(fields: [academicGroupId], references: [id])
@@ -176,7 +194,7 @@ model Enrollment {
   id String @id @default(uuid())
 
   studentId String
-  student   User @relation("StudentEnrollments", fields: [studentId], references: [id])
+  student   User   @relation("StudentEnrollments", fields: [studentId], references: [id])
 
   courseOfferingId String
   courseOffering   CourseOffering @relation(fields: [courseOfferingId], references: [id])
@@ -198,11 +216,11 @@ model AttendanceSession {
   courseOffering   CourseOffering @relation(fields: [courseOfferingId], references: [id])
 
   startedById String
-  startedBy   User @relation("SessionStarter", fields: [startedById], references: [id])
+  startedBy   User   @relation("SessionStarter", fields: [startedById], references: [id])
 
   attendanceCode String @unique
 
-  latitude Float?
+  latitude  Float?
   longitude Float?
 
   radius Int?
@@ -230,7 +248,7 @@ model AttendanceRecord {
   attendanceSession   AttendanceSession @relation(fields: [attendanceSessionId], references: [id])
 
   studentId String
-  student   User @relation("StudentAttendanceRecords", fields: [studentId], references: [id])
+  student   User   @relation("StudentAttendanceRecords", fields: [studentId], references: [id])
 
   status AttendanceStatus
 

@@ -21,11 +21,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
         role: { label: "Role", type: "role" },
         groupRole: { label: "Group Role", type: "groupRole" },
+        studentId: { label: "Student ID", type: "studentId" },
       },
       async authorize(credentials) {
         const email = credentials.email as string;
         const password = credentials.password as string;
         const selectedRole = credentials.role as string;
+        const studentId = credentials.studentId as string;
         const selectedGroupRole = credentials.groupRole as string;
 
         const user = await prisma.user.findUnique({
@@ -43,12 +45,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
 
         // Role validation
-        if (
-          selectedRole &&
-          user.role.toUpperCase() !== selectedRole.toUpperCase()
-        ) {
-          throw new Error(`This account belongs to ${user.role}`);
-        }
+        // if (
+        //   selectedRole.toUpperCase() &&
+        //   user.role.toUpperCase() !== selectedRole.toUpperCase()
+        // ) {
+        //   throw new Error(`This account belongs to ${user.role}`);
+        // }
 
         // Student group role validation
         if (
@@ -56,7 +58,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           selectedGroupRole &&
           user.groupRole?.toUpperCase() !== selectedGroupRole.toUpperCase()
         ) {
-          throw new Error(`This account belongs to ${user.groupRole}`);
+          throw new Error(
+            `This account belongs to a different student group role`,
+          );
+        }
+
+        //  Student ID validation
+        if (
+          user.role.toUpperCase() === "STUDENT" &&
+          studentId &&
+          studentId.trim() !== ""
+        ) {
+          if (!user.studentId || user.studentId !== studentId) {
+            throw new Error(
+              `This student ID is not associated with this account`,
+            );
+          }
         }
 
         // return all fields to populate the pipeline

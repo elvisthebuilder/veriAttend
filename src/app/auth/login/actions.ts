@@ -11,6 +11,7 @@ export async function logInUser(formData: FormData) {
 
     const role = formData.get("role") as string | null;
     const groupRole = formData.get("groupRole") as string | null;
+    const studentId = formData.get("studentId") as string | null;
 
     // handle error inputs from users
     if (!email || !password) {
@@ -26,6 +27,7 @@ export async function logInUser(formData: FormData) {
       password: password,
       role: role || "",
       groupRole: groupRole || "",
+      studentId: studentId || "",
       redirect: false,
     });
     return { success: true };

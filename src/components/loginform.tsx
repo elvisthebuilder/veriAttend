@@ -242,7 +242,7 @@ export default function LoginForm() {
               id="email"
               type="email"
               name="email"
-              placeholder="name@institution.edu"
+              placeholder={`${urlRole === "student" ? "email@gmail.com" : "name@institution.edu"}`}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={isPending}
