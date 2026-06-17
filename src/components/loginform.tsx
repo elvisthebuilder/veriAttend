@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
-  ShieldCheck,
   GraduationCap,
 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -29,73 +28,173 @@ export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault();
+  //   setError(null);
+
+  //   // Credentials validations
+  //   if (!email || !password) {
+  //     setError("Please enter both your email and password.");
+  //     return;
+  //   }
+
+  //   // Target the actual native HTML elements inside the form wrapper
+  //   const htmlForm = e.currentTarget;
+  //   const nativeElements = new FormData(htmlForm);
+  //   const extractedStudentId = nativeElements.get("studentId") as string | null;
+
+  //   // Build the final payload cleanly
+  //   const formData = new FormData();
+  //   formData.append("email", email);
+  //   formData.append("password", password);
+
+  //   // Forward search parameter state definitions to your backend logic
+  //   if (urlRole) formData.append("role", urlRole);
+  //   if (urlGroupRole) formData.append("groupRole", urlGroupRole);
+  //   if (extractedStudentId) formData.append("studentId", extractedStudentId);
+
+  //   startTransition(async () => {
+  //     try {
+  //       console.log(
+  //         "Connecting frontend UI details to your custom logic layer...",
+  //         {
+  //           email,
+  //           password,
+  //           role: urlRole,
+  //           groupRole: urlGroupRole,
+  //           studentId: extractedStudentId,
+  //         },
+  //       );
+
+  //       const result = await logInUser(formData);
+
+  //       if (result && !result.success) {
+  //         setError(result.error || "Login failed.");
+  //         return;
+  //       }
+
+  //       const sessionRes = await fetch("/api/auth/session");
+  //       const session = await sessionRes.json();
+
+  //       const userRole = session?.user?.role;
+  //       // const userGroupRole = session?.user?.GroupRole;
+  //       const hasCompletedOnboarding = session?.user?.hasCompletedOnboarding;
+
+  //       if (!userRole) {
+  //         setError("No user session found.");
+  //         return;
+  //       }
+
+  //       if (userRole === "ADMIN") {
+  //         router.push("/dashboard/admin");
+  //       } else if (userRole === "LECTURER") {
+  //         // If a lecturer has not completed their onboarding questions yet send them to the question route
+  //         if (!hasCompletedOnboarding) {
+  //           router.push("/onboarding/questions");
+  //         } else {
+  //           router.push("/dashboard/lecturer");
+  //         }
+  //       } else {
+  //         router.push("/dashboard/student");
+  //       }
+  //       router.refresh();
+  //     } catch (error) {
+  //       setError("An unexpected connection error occurred.");
+  //       console.error("Login submission layout failure:", error);
+  //     }
+  //   });
+  // };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
 
-    // Credentials validations
     if (!email || !password) {
       setError("Please enter both your email and password.");
       return;
     }
 
-    // Target the actual native HTML elements inside the form wrapper
     const htmlForm = e.currentTarget;
     const nativeElements = new FormData(htmlForm);
+
     const extractedStudentId = nativeElements.get("studentId") as string | null;
 
-    // Build the final payload cleanly
     const formData = new FormData();
     formData.append("email", email);
     formData.append("password", password);
 
-    // Forward search parameter state definitions to your backend logic
     if (urlRole) formData.append("role", urlRole);
     if (urlGroupRole) formData.append("groupRole", urlGroupRole);
     if (extractedStudentId) formData.append("studentId", extractedStudentId);
 
     startTransition(async () => {
       try {
-        console.log(
-          "Connecting frontend UI details to your custom logic layer...",
-          {
-            email,
-            password,
-            role: urlRole,
-            groupRole: urlGroupRole,
-            studentId: extractedStudentId,
-          },
-        );
-
         const result = await logInUser(formData);
 
-        if (result && !result.success) {
-          setError(result.error || "Login failed.");
+        // Login failed
+        if (!result?.success) {
+          setError(result?.error || "Invalid email or password.");
+          console.log(error);
+          return;
         }
 
-        const sessionRes = await fetch("/api/auth/session");
-        const session = await sessionRes.json();
+        // const sessionRes = await fetch("/api/auth/session");
 
-        const userRole = session?.user?.role;
-        // const userGroupRole = session?.user?.GroupRole;
-        const hasCompletedOnboarding = session?.user?.hasCompletedOnboarding;
+        // if (!sessionRes.ok) {
+        //   setError("Unable to retrieve session.");
+        //   return;
+        // }
 
-        if (userRole === "ADMIN") {
-          router.push("/dashboard/admin");
-        } else if (userRole === "LECTURER") {
-          // If a lecturer has not completed their onboarding questions yet send them to the question route
-          if (!hasCompletedOnboarding) {
-            router.push("/onboarding/questions");
-          } else {
-            router.push("/dashboard/lecturer");
-          }
-        } else {
-          router.push("/dashboard/student");
-        }
-        router.refresh();
+        // const session = await sessionRes.json();
+
+        // const user = session?.user;
+
+        // if (!user) {
+        //   setError("No authenticated session found.");
+        //   return;
+        // }
+
+        // const role = user.role;
+        // const hasCompletedOnboarding = user.hasCompletedOnboarding;
+
+        // =======================================
+        // USER HASN'T FINISHED ONBOARDING
+        // =======================================
+
+        // if (!hasCompletedOnboarding) {
+        //   router.replace("/onboarding/questions");
+        //   return;
+        // }
+
+        // =======================================
+        // SEND TO CORRECT DASHBOARD
+        // =======================================
+
+        // switch (role) {
+        //   case "ADMIN":
+        //     router.replace("/dashboard/admin");
+        //     break;
+
+        //   case "LECTURER":
+        //     router.replace("/dashboard/lecturer");
+        //     break;
+
+        //   case "STUDENT":
+        //     router.replace("/dashboard/student");
+        //     break;
+
+        //   default:
+        //     setError("Unable to determine account type.");
+        //     return;
+        // }
+
+        // router.refresh();
+        // setError("Unable to determine account type.");
+        window.location.href = "/dashboard";
       } catch (error) {
+        console.error(error);
+        console.log(error);
         setError("An unexpected connection error occurred.");
-        console.error("Login submission layout failure:", error);
       }
     });
   };
@@ -143,7 +242,7 @@ export default function LoginForm() {
               id="email"
               type="email"
               name="email"
-              placeholder="name@institution.edu"
+              placeholder={`${urlRole === "student" ? "email@gmail.com" : "name@institution.edu"}`}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={isPending}
@@ -243,7 +342,7 @@ export default function LoginForm() {
         <div className="mt-6 text-center text-xs text-muted-foreground">
           Don&apos;t have an account?{" "}
           <a
-            href="/auth/signup"
+            href={`/auth/signup?role=${urlRole}&groupRole=${urlGroupRole || ""}`}
             className="font-semibold text-primary hover:underline focus:outline-hidden"
           >
             Create an account
@@ -254,7 +353,7 @@ export default function LoginForm() {
       {urlRole === "lecturer" && (
         <div className="text-center mt-4">
           <Link
-            href="/auth/recreate-password"
+            href={`/auth/recreate-password?role=${urlRole}&groupRole=${urlGroupRole || ""}`}
             className="text-xs text-muted-foreground hover:text-primary transition-colors underline underline-offset-4"
           >
             First-time lecturer? Initialize or recreate your password here

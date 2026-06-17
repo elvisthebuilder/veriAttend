@@ -389,6 +389,7 @@ export const ModelName = {
   Program: 'Program',
   AcademicGroup: 'AcademicGroup',
   User: 'User',
+  PreEnrolledStudent: 'PreEnrolledStudent',
   Course: 'Course',
   CourseOffering: 'CourseOffering',
   Enrollment: 'Enrollment',
@@ -409,7 +410,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "institution" | "department" | "program" | "academicGroup" | "user" | "course" | "courseOffering" | "enrollment" | "attendanceSession" | "attendanceRecord"
+    modelProps: "institution" | "department" | "program" | "academicGroup" | "user" | "preEnrolledStudent" | "course" | "courseOffering" | "enrollment" | "attendanceSession" | "attendanceRecord"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -780,6 +781,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    PreEnrolledStudent: {
+      payload: Prisma.$PreEnrolledStudentPayload<ExtArgs>
+      fields: Prisma.PreEnrolledStudentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PreEnrolledStudentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PreEnrolledStudentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>
+        }
+        findFirst: {
+          args: Prisma.PreEnrolledStudentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PreEnrolledStudentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>
+        }
+        findMany: {
+          args: Prisma.PreEnrolledStudentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>[]
+        }
+        create: {
+          args: Prisma.PreEnrolledStudentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>
+        }
+        createMany: {
+          args: Prisma.PreEnrolledStudentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PreEnrolledStudentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>[]
+        }
+        delete: {
+          args: Prisma.PreEnrolledStudentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>
+        }
+        update: {
+          args: Prisma.PreEnrolledStudentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PreEnrolledStudentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PreEnrolledStudentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PreEnrolledStudentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>[]
+        }
+        upsert: {
+          args: Prisma.PreEnrolledStudentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreEnrolledStudentPayload>
+        }
+        aggregate: {
+          args: Prisma.PreEnrolledStudentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePreEnrolledStudent>
+        }
+        groupBy: {
+          args: Prisma.PreEnrolledStudentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PreEnrolledStudentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PreEnrolledStudentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PreEnrolledStudentCountAggregateOutputType> | number
         }
       }
     }
@@ -1261,6 +1336,19 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const PreEnrolledStudentScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  institutionId: 'institutionId',
+  departmentId: 'departmentId',
+  programId: 'programId',
+  isRegistered: 'isRegistered',
+  createdAt: 'createdAt'
+} as const
+
+export type PreEnrolledStudentScalarFieldEnum = (typeof PreEnrolledStudentScalarFieldEnum)[keyof typeof PreEnrolledStudentScalarFieldEnum]
+
+
 export const CourseScalarFieldEnum = {
   id: 'id',
   courseCode: 'courseCode',
@@ -1620,6 +1708,7 @@ export type GlobalOmitConfig = {
   program?: Prisma.ProgramOmit
   academicGroup?: Prisma.AcademicGroupOmit
   user?: Prisma.UserOmit
+  preEnrolledStudent?: Prisma.PreEnrolledStudentOmit
   course?: Prisma.CourseOmit
   courseOffering?: Prisma.CourseOfferingOmit
   enrollment?: Prisma.EnrollmentOmit

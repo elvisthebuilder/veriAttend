@@ -6,10 +6,13 @@ import { persist } from "zustand/middleware";
 interface OnboardingState {
   selectedRole: UserRole | null;
   selectedGroupRole: GroupRole | null;
-  capturedAnswers: Record<number, string>;
+  capturedAnswers: Record<string, Record<string | number, string>>;
   setSelectedRole: (role: UserRole) => void;
   setSelectedGroupRole: (groupRole: GroupRole) => void;
-  setCapturedAnswer: (answers: Record<number, string>) => void;
+  setCapturedAnswer: (
+    roleKey: string,
+    answers: Record<string | number, string>,
+  ) => void;
   resetState: () => void;
 }
 
@@ -21,11 +24,23 @@ export const useOnboardingStore = create<OnboardingState>()(
       selectedGroupRole: null,
       capturedAnswers: {},
 
-      setCapturedAnswer: (answers) =>
+      setCapturedAnswer: (roleKey, answers) =>
         set((state) => ({
-          capturedAnswers: { ...state.capturedAnswers, ...answers },
+          capturedAnswers: {
+            ...state.capturedAnswers,
+            [roleKey]: {
+              ...(state.capturedAnswers[roleKey] || {}),
+              ...answers,
+            },
+          },
         })),
-      setSelectedRole: (role) => set({ selectedRole: role }),
+
+      setSelectedRole: (role) =>
+        set({
+          selectedRole: role,
+          selectedGroupRole: null,
+          capturedAnswers: {},
+        }),
       setSelectedGroupRole: (groupRole) =>
         set({ selectedGroupRole: groupRole }),
 
