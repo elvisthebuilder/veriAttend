@@ -1,8 +1,8 @@
-"use client";
-import { CheckCircle2 } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
-import { useEffect, useState } from "react";
+'use client';
+import { CheckCircle2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useSession } from 'next-auth/react';
+import { useEffect, useState } from 'react';
 
 export default function CompleteScreen() {
   const router = useRouter();
@@ -28,7 +28,7 @@ export default function CompleteScreen() {
       timer = setTimeout(() => {
         const role = updatedSession?.user?.role?.toLowerCase();
 
-        router.replace(role ? `/dashboard/${role}` : "/dashboard");
+        router.replace(role ? `/dashboard/${role}` : '/dashboard');
       }, 2000);
     };
 

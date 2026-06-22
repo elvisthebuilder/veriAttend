@@ -1,9 +1,9 @@
-import type { NextAuthConfig } from "next-auth";
+import type { NextAuthConfig } from 'next-auth';
 
 export const authConfig = {
-  session: { strategy: "jwt" },
+  session: { strategy: 'jwt' },
   pages: {
-    signIn: "/auth/signup",
+    signIn: '/auth/signup',
   },
   providers: [],
 
@@ -30,10 +30,8 @@ export const authConfig = {
         session.user.role = token.role as string;
         session.user.groupRole = token.groupRole as string | null;
         session.user.academicGroupId = token.academicGroupId as string | null;
-        session.user.hasCompletedOnboarding =
-          token.hasCompletedOnboarding as boolean;
-        session.user.isPasswordSetupComplete =
-          token.isPasswordSetupComplete as boolean;
+        session.user.hasCompletedOnboarding = token.hasCompletedOnboarding as boolean;
+        session.user.isPasswordSetupComplete = token.isPasswordSetupComplete as boolean;
       }
       return session;
     },

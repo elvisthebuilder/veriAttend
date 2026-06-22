@@ -1,5 +1,5 @@
-import { OrbitLogo } from "@/components/orbit-logo";
-import React from "react";
+import { OrbitLogo } from '@/components/orbit-logo';
+import React from 'react';
 
 export default function OnboardingLayout({
   children,

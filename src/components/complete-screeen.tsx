@@ -1,5 +1,5 @@
-"use client";
-import { CheckCircle2, ArrowRight, LogIn, UserPlus } from "lucide-react";
+'use client';
+import { CheckCircle2, ArrowRight, LogIn, UserPlus } from 'lucide-react';
 
 // interface CompletionProps {
 //   role: string;
@@ -19,26 +19,21 @@ export default function CompleteScreen() {
       </div>
       <div className="lg:pt-6 pt-5 flex flex-col gap-4">
         <div>
-          <p className="text-base text-foreground text-center">
-            Ready to get started?
-          </p>
+          <p className="text-base text-foreground text-center">Ready to get started?</p>
         </div>
         <div className="grid sm:grid-cols-2 gap-3 mt-1">
           <button
             type="button"
-            onClick={() => (window.location.href = "/register")}
+            onClick={() => (window.location.href = '/register')}
             className="w-full py-3 px-4 bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 group cursor-pointer"
           >
             <UserPlus size={15} />
             Create an Account
-            <ArrowRight
-              size={14}
-              className="group-hover:translate-x-0.5 transition-transform"
-            />
+            <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
           </button>
           <button
             type="button"
-            onClick={() => (window.location.href = "/login")}
+            onClick={() => (window.location.href = '/login')}
             className="w-full py-3 px-4 bg-muted hover:bg-accent hover:text-accent-foreground text-foreground border border-border/80 font-medium text-sm rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <LogIn size={15} className="text-muted-foreground" />

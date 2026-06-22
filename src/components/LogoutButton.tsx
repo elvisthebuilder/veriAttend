@@ -1,23 +1,23 @@
-"use client";
+'use client';
 
-import { signOut } from "next-auth/react";
-import { LogOut } from "lucide-react";
-import { useOnboardingStore } from "@/store/useOnboardingStore";
+import { signOut } from 'next-auth/react';
+import { LogOut } from 'lucide-react';
+import { useOnboardingStore } from '@/store/useOnboardingStore';
 
 export default function LogoutButton() {
-  const resetOnboarding = useOnboardingStore((state) => state.resetState);
+  const resetOnboarding = useOnboardingStore(state => state.resetState);
 
   const handleLogout = async () => {
     try {
-      console.log("🧹 Clearing onboarding cache before logout.");
+      console.log('🧹 Clearing onboarding cache before logout.');
 
       resetOnboarding();
 
       await signOut({
-        callbackUrl: "/onboarding",
+        callbackUrl: '/onboarding',
       });
     } catch (error) {
-      console.error("Logout failed:", error);
+      console.error('Logout failed:', error);
     }
   };
 

@@ -1,15 +1,15 @@
-"use server";
+'use server';
 
-import { auth } from "@/auth";
-import { prisma } from "@/lib/prisma";
-import bcrypt from "bcryptjs";
+import { auth } from '@/auth';
+import { prisma } from '@/lib/prisma';
+import bcrypt from 'bcryptjs';
 
 export async function updateLecturerPassword(password: string) {
   try {
     //Fetch current active session securely
     const session = await auth();
-    if (!session?.user?.id || session.user.role !== "LECTURER") {
-      return { success: false, error: "Unauthorized access." };
+    if (!session?.user?.id || session.user.role !== 'LECTURER') {
+      return { success: false, error: 'Unauthorized access.' };
     }
 
     const userId = session.user.id;
@@ -18,7 +18,7 @@ export async function updateLecturerPassword(password: string) {
     if (password.length < 8) {
       return {
         success: false,
-        error: "Password must be at least 8 characters long.",
+        error: 'Password must be at least 8 characters long.',
       };
     }
 
@@ -36,10 +36,10 @@ export async function updateLecturerPassword(password: string) {
 
     return { success: true };
   } catch (error) {
-    console.error("Password recreation failure:", error);
+    console.error('Password recreation failure:', error);
     return {
       success: false,
-      error: "Failed to update your security configurations.",
+      error: 'Failed to update your security configurations.',
     };
   }
 }

@@ -1,6 +1,6 @@
-import { GroupRole, UserRole } from "@/types/auth";
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { GroupRole, UserRole } from '@/types/auth';
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 // shape of the action and state of the store
 interface OnboardingState {
@@ -9,23 +9,20 @@ interface OnboardingState {
   capturedAnswers: Record<string, Record<string | number, string>>;
   setSelectedRole: (role: UserRole) => void;
   setSelectedGroupRole: (groupRole: GroupRole) => void;
-  setCapturedAnswer: (
-    roleKey: string,
-    answers: Record<string | number, string>,
-  ) => void;
+  setCapturedAnswer: (roleKey: string, answers: Record<string | number, string>) => void;
   resetState: () => void;
 }
 
 // Creating store
 export const useOnboardingStore = create<OnboardingState>()(
   persist(
-    (set) => ({
+    set => ({
       selectedRole: null,
       selectedGroupRole: null,
       capturedAnswers: {},
 
       setCapturedAnswer: (roleKey, answers) =>
-        set((state) => ({
+        set(state => ({
           capturedAnswers: {
             ...state.capturedAnswers,
             [roleKey]: {
@@ -35,14 +32,13 @@ export const useOnboardingStore = create<OnboardingState>()(
           },
         })),
 
-      setSelectedRole: (role) =>
+      setSelectedRole: role =>
         set({
           selectedRole: role,
           selectedGroupRole: null,
           capturedAnswers: {},
         }),
-      setSelectedGroupRole: (groupRole) =>
-        set({ selectedGroupRole: groupRole }),
+      setSelectedGroupRole: groupRole => set({ selectedGroupRole: groupRole }),
 
       resetState: () =>
         set({
@@ -52,9 +48,9 @@ export const useOnboardingStore = create<OnboardingState>()(
         }),
     }),
     {
-      name: "onboarding-cache",
-    },
-  ),
+      name: 'onboarding-cache',
+    }
+  )
 );
 
 //   capturedAnswers: {},

@@ -1,18 +1,11 @@
-"use client";
+'use client';
 
-import React, { useState, useTransition } from "react";
-import {
-  Mail,
-  Lock,
-  ArrowRight,
-  Eye,
-  EyeOff,
-  GraduationCap,
-} from "lucide-react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { logInUser } from "@/app/auth/login/actions";
-import Image from "next/image";
-import Link from "next/link";
+import React, { useState, useTransition } from 'react';
+import { Mail, Lock, ArrowRight, Eye, EyeOff, GraduationCap } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { logInUser } from '@/app/auth/login/actions';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export default function LoginForm() {
   const [isPending, startTransition] = useTransition();
@@ -22,11 +15,11 @@ export default function LoginForm() {
 
   // locate users role and group role
   const searchParams = useSearchParams();
-  const urlRole = searchParams.get("role");
-  const urlGroupRole = searchParams.get("groupRole");
+  const urlRole = searchParams.get('role');
+  const urlGroupRole = searchParams.get('groupRole');
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   // const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
   //   e.preventDefault();
@@ -110,22 +103,22 @@ export default function LoginForm() {
     setError(null);
 
     if (!email || !password) {
-      setError("Please enter both your email and password.");
+      setError('Please enter both your email and password.');
       return;
     }
 
     const htmlForm = e.currentTarget;
     const nativeElements = new FormData(htmlForm);
 
-    const extractedStudentId = nativeElements.get("studentId") as string | null;
+    const extractedStudentId = nativeElements.get('studentId') as string | null;
 
     const formData = new FormData();
-    formData.append("email", email);
-    formData.append("password", password);
+    formData.append('email', email);
+    formData.append('password', password);
 
-    if (urlRole) formData.append("role", urlRole);
-    if (urlGroupRole) formData.append("groupRole", urlGroupRole);
-    if (extractedStudentId) formData.append("studentId", extractedStudentId);
+    if (urlRole) formData.append('role', urlRole);
+    if (urlGroupRole) formData.append('groupRole', urlGroupRole);
+    if (extractedStudentId) formData.append('studentId', extractedStudentId);
 
     startTransition(async () => {
       try {
@@ -133,7 +126,7 @@ export default function LoginForm() {
 
         // Login failed
         if (!result?.success) {
-          setError(result?.error || "Invalid email or password.");
+          setError(result?.error || 'Invalid email or password.');
           console.log(error);
           return;
         }
@@ -190,21 +183,21 @@ export default function LoginForm() {
 
         // router.refresh();
         // setError("Unable to determine account type.");
-        window.location.href = "/dashboard";
+        window.location.href = '/dashboard';
       } catch (error) {
         console.error(error);
         console.log(error);
-        setError("An unexpected connection error occurred.");
+        setError('An unexpected connection error occurred.');
       }
     });
   };
 
   // Shared classes to keep styling perfectly synced across all form inputs
-  const inputContainerStyles = "relative flex items-center group";
+  const inputContainerStyles = 'relative flex items-center group';
   const iconStyles =
-    "absolute left-3.5 text-muted-foreground group-focus-within:text-primary transition-colors w-4 h-4";
+    'absolute left-3.5 text-muted-foreground group-focus-within:text-primary transition-colors w-4 h-4';
   const inputStyles =
-    "w-full pl-11 pr-11 py-3 rounded-xl border border-border/80 bg-card text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50 transition-all";
+    'w-full pl-11 pr-11 py-3 rounded-xl border border-border/80 bg-card text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50 transition-all';
 
   return (
     <div className="w-full max-w-md p-8 bg-card border border-border/50 rounded-2xl shadow-xl shadow-foreground/[0.02]">
@@ -230,10 +223,7 @@ export default function LoginForm() {
       )}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label
-            htmlFor="email"
-            className="text-xs font-medium text-foreground/80"
-          >
+          <label htmlFor="email" className="text-xs font-medium text-foreground/80">
             Email Address
           </label>
           <div className={inputContainerStyles}>
@@ -242,9 +232,9 @@ export default function LoginForm() {
               id="email"
               type="email"
               name="email"
-              placeholder={`${urlRole === "student" ? "email@gmail.com" : "name@institution.edu"}`}
+              placeholder={`${urlRole === 'student' ? 'email@gmail.com' : 'name@institution.edu'}`}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={e => setEmail(e.target.value)}
               disabled={isPending}
               className={inputStyles}
               required
@@ -253,10 +243,7 @@ export default function LoginForm() {
         </div>
         <div className="space-y-1.5">
           <div className="flex justify-between items-center">
-            <label
-              htmlFor="password"
-              className="text-xs font-medium text-foreground/80"
-            >
+            <label htmlFor="password" className="text-xs font-medium text-foreground/80">
               Password
             </label>
             <a
@@ -271,10 +258,10 @@ export default function LoginForm() {
             <input
               id="password"
               name="password"
-              type={showPassword ? "text" : "password"}
+              type={showPassword ? 'text' : 'password'}
               placeholder="••••••••"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={e => setPassword(e.target.value)}
               disabled={isPending}
               className={inputStyles}
               required
@@ -286,22 +273,15 @@ export default function LoginForm() {
               disabled={isPending}
               className="absolute right-3.5 text-muted-foreground hover:text-foreground transition-colors focus:outline-hidden"
             >
-              {showPassword ? (
-                <EyeOff className="w-4 h-4" />
-              ) : (
-                <Eye className="w-4 h-4" />
-              )}
+              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {urlRole === "student" && (
+        {urlRole === 'student' && (
           <div className="space-y-5 pt-2 border-t border-border/40 mt-6 animate-fade-in">
             <div className="space-y-1.5">
-              <label
-                htmlFor="studentId"
-                className="text-xs font-medium text-foreground/80"
-              >
+              <label htmlFor="studentId" className="text-xs font-medium text-foreground/80">
                 Enter Your Student Index Number
               </label>
               <div className="relative">
@@ -338,11 +318,11 @@ export default function LoginForm() {
         </button>
       </form>
 
-      {urlRole === "student" && (
+      {urlRole === 'student' && (
         <div className="mt-6 text-center text-xs text-muted-foreground">
-          Don&apos;t have an account?{" "}
+          Don&apos;t have an account?{' '}
           <a
-            href={`/auth/signup?role=${urlRole}&groupRole=${urlGroupRole || ""}`}
+            href={`/auth/signup?role=${urlRole}&groupRole=${urlGroupRole || ''}`}
             className="font-semibold text-primary hover:underline focus:outline-hidden"
           >
             Create an account
@@ -350,10 +330,10 @@ export default function LoginForm() {
         </div>
       )}
 
-      {urlRole === "lecturer" && (
+      {urlRole === 'lecturer' && (
         <div className="text-center mt-4">
           <Link
-            href={`/auth/recreate-password?role=${urlRole}&groupRole=${urlGroupRole || ""}`}
+            href={`/auth/recreate-password?role=${urlRole}&groupRole=${urlGroupRole || ''}`}
             className="text-xs text-muted-foreground hover:text-primary transition-colors underline underline-offset-4"
           >
             First-time lecturer? Initialize or recreate your password here

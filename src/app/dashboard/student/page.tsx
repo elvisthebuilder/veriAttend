@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import LogoutButton from "@/components/LogoutButton";
-import { signOut, useSession } from "next-auth/react";
+import LogoutButton from '@/components/LogoutButton';
+import { signOut, useSession } from 'next-auth/react';
 
 export default function StudentDashboard() {
   const { data: session } = useSession();
@@ -29,18 +29,16 @@ export default function StudentDashboard() {
           </p>
         </div>
 
-        {groupRole === "MEMBER" && (
+        {groupRole === 'MEMBER' && (
           <div className="rounded-lg border p-4">MEMBER ACCOUNT DETECTED</div>
         )}
 
-        {groupRole === "MAIN_REP" && (
+        {groupRole === 'MAIN_REP' && (
           <div className="rounded-lg border p-4">MAIN REP ACCOUNT DETECTED</div>
         )}
 
-        {groupRole === "ASSISTANT_REP" && (
-          <div className="rounded-lg border p-4">
-            ASSISTANT REP ACCOUNT DETECTED
-          </div>
+        {groupRole === 'ASSISTANT_REP' && (
+          <div className="rounded-lg border p-4">ASSISTANT REP ACCOUNT DETECTED</div>
         )}
 
         <LogoutButton />

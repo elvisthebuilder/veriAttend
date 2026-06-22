@@ -193,42 +193,34 @@
 //   );
 // }
 
-"use client";
+'use client';
 
-import { useState, useEffect, startTransition } from "react";
-import { ArrowRight, ArrowLeft } from "lucide-react";
-import { onboardingQuestions } from "@/features/onboarding/questions";
-import { useOnboardingStore } from "@/store/useOnboardingStore";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { submitOnboardingAnswers } from "@/app/onboarding/action";
+import { useState, useEffect, startTransition } from 'react';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { onboardingQuestions } from '@/features/onboarding/questions';
+import { useOnboardingStore } from '@/store/useOnboardingStore';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { submitOnboardingAnswers } from '@/app/onboarding/action';
 
 export default function RoleQuestionsContent() {
-  const {
-    selectedRole,
-    selectedGroupRole,
-    setCapturedAnswer,
-    capturedAnswers,
-  } = useOnboardingStore();
+  const { selectedRole, selectedGroupRole, setCapturedAnswer, capturedAnswers } =
+    useOnboardingStore();
   const pathName = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
 
   // Calculate current storage namespace key
   const roleStorageKey =
-    selectedRole === "student"
-      ? `student_${selectedGroupRole}`
-      : `${selectedRole}`;
+    selectedRole === 'student' ? `student_${selectedGroupRole}` : `${selectedRole}`;
 
   // Extract answers explicitly linked to this specific key profile
   const activeRoleAnswers = capturedAnswers[roleStorageKey] || {};
 
   const questions = selectedRole ? onboardingQuestions[selectedRole] : [];
-  const currentStep = Number(searchParams.get("step") || 0);
+  const currentStep = Number(searchParams.get('step') || 0);
 
   // Initialize state using localized profile dictionary
-  const [answers, setAnswers] = useState<Record<number, string>>(
-    () => activeRoleAnswers,
-  );
+  const [answers, setAnswers] = useState<Record<number, string>>(() => activeRoleAnswers);
   const [IsMounted, setIsMounted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -241,15 +233,14 @@ export default function RoleQuestionsContent() {
     if (!IsMounted) return;
 
     if (!selectedRole) {
-      router.replace("/onboarding");
+      router.replace('/onboarding');
     }
   }, [selectedRole, router, IsMounted]);
 
   const activeQuestion = questions[currentStep];
   const totalSteps = questions.length;
 
-  const progressPercentage =
-    totalSteps > 0 ? ((currentStep + 1) / totalSteps) * 100 : 0;
+  const progressPercentage = totalSteps > 0 ? ((currentStep + 1) / totalSteps) * 100 : 0;
 
   const handleOptionSelect = (option: string) => {
     const updatedAnswers = { ...answers, [currentStep]: option };
@@ -280,9 +271,9 @@ export default function RoleQuestionsContent() {
 
         if (result.success) {
           router.refresh();
-          router.push("/onboarding/complete");
+          router.push('/onboarding/complete');
         } else {
-          setError(result.error || "Failed to save responses.");
+          setError(result.error || 'Failed to save responses.');
         }
       });
     }
@@ -293,7 +284,7 @@ export default function RoleQuestionsContent() {
       const prevStep = currentStep - 1;
       router.push(`${pathName}?step=${prevStep}`);
     } else {
-      router.push("/onboarding");
+      router.push('/onboarding');
     }
   };
 
@@ -336,7 +327,7 @@ export default function RoleQuestionsContent() {
       </p>
 
       <div className="mt-8 space-y-3">
-        {activeQuestion.options.map((option) => {
+        {activeQuestion.options.map(option => {
           const isSelected = answers[currentStep] === option;
           return (
             <button
@@ -345,21 +336,19 @@ export default function RoleQuestionsContent() {
               onClick={() => handleOptionSelect(option)}
               className={`w-full text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer select-none flex items-center justify-between group ${
                 isSelected
-                  ? "border-primary bg-primary/5 dark:bg-primary/10 text-foreground font-semibold"
-                  : "border-border dark:border-slate-800 bg-card text-muted-foreground hover:text-foreground hover:border-border"
+                  ? 'border-primary bg-primary/5 dark:bg-primary/10 text-foreground font-semibold'
+                  : 'border-border dark:border-slate-800 bg-card text-muted-foreground hover:text-foreground hover:border-border'
               }`}
             >
               <span className="text-sm tracking-tight">{option}</span>
               <div
                 className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all ${
                   isSelected
-                    ? "border-primary bg-primary text-primary-foreground scale-110"
-                    : "border-border group-hover:border-primary/40"
+                    ? 'border-primary bg-primary text-primary-foreground scale-110'
+                    : 'border-border group-hover:border-primary/40'
                 }`}
               >
-                {isSelected && (
-                  <div className="w-1.5 h-1.5 bg-white rounded-full" />
-                )}
+                {isSelected && <div className="w-1.5 h-1.5 bg-white rounded-full" />}
               </div>
             </button>
           );
@@ -368,9 +357,7 @@ export default function RoleQuestionsContent() {
 
       <div className="mt-8 pt-6 border-t border-border/60 dark:border-slate-800/60 flex items-center justify-between">
         <span className="text-xs text-muted-foreground italic">
-          {hasSelectedCurrentOption
-            ? "Selection captured"
-            : "Select an answer to continue"}
+          {hasSelectedCurrentOption ? 'Selection captured' : 'Select an answer to continue'}
         </span>
         <button
           type="button"
@@ -378,11 +365,8 @@ export default function RoleQuestionsContent() {
           onClick={handleNext}
           className="px-6 py-2.5 bg-primary disabled:opacity-50 disabled:pointer-events-none hover:bg-primary/95 text-primary-foreground font-medium text-sm rounded-xl shadow-xs transition-all flex items-center gap-2 group cursor-pointer"
         >
-          {currentStep === totalSteps - 1 ? "Finish Set" : "Continue"}
-          <ArrowRight
-            size={15}
-            className="group-hover:translate-x-0.5 transition-transform"
-          />
+          {currentStep === totalSteps - 1 ? 'Finish Set' : 'Continue'}
+          <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
         </button>
       </div>
       {error && (
