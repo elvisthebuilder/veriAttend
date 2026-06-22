@@ -7,7 +7,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@auth/core": "^0.41.2",
@@ -49,7 +52,8 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "^15.0.0",
+    "eslint-config-next": "^16.2.9",
+    "prettier": "^3.8.4",
     "prisma": "^6.19.3",
     "ts-node": "^10.9.2",
     "tsx": "^4.22.4",

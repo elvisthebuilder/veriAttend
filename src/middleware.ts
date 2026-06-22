@@ -122,18 +122,18 @@
 //   ],
 // };
 
-import NextAuth from "next-auth";
-import { authConfig } from "./auth.config";
+import NextAuth from 'next-auth';
+import { authConfig } from './auth.config';
 
 const { auth } = NextAuth(authConfig);
 
-export default auth((req) => {
+export default auth(req => {
   const isLoggedIn = !!req.auth;
   const user = req.auth?.user as any;
 
   const { pathname, search } = req.nextUrl;
 
-  console.log("Middleware:", {
+  console.log('Middleware:', {
     role: user?.role,
     groupRole: user?.groupRole,
     onboarding: user?.hasCompletedOnboarding,
@@ -144,27 +144,24 @@ export default auth((req) => {
   // ROOT DASHBOARD REDIRECT
   // ====================================================
 
-  if (user && user.hasCompletedOnboarding && pathname === "/dashboard") {
-    return Response.redirect(
-      new URL(getRoleDashboardPath(user.role), req.nextUrl),
-    );
+  if (user && user.hasCompletedOnboarding && pathname === '/dashboard') {
+    return Response.redirect(new URL(getRoleDashboardPath(user.role), req.nextUrl));
   }
 
   // ====================================================
   // PATH FLAGS
   // ====================================================
 
-  const isDashboardRoute = pathname.startsWith("/dashboard");
+  const isDashboardRoute = pathname.startsWith('/dashboard');
 
-  const isOnboardingLanding = pathname === "/onboarding";
+  const isOnboardingLanding = pathname === '/onboarding';
 
   const isOnboardingFlow =
-    pathname.startsWith("/onboarding/questions") ||
-    pathname.startsWith("/onboarding/complete");
+    pathname.startsWith('/onboarding/questions') || pathname.startsWith('/onboarding/complete');
 
-  const isLoginPage = pathname.startsWith("/auth/login");
+  const isLoginPage = pathname.startsWith('/auth/login');
 
-  const isPasswordResetPage = pathname.startsWith("/auth/recreate-password");
+  const isPasswordResetPage = pathname.startsWith('/auth/recreate-password');
 
   // ====================================================
   // RULE 1: GUEST GUARD
@@ -172,7 +169,7 @@ export default auth((req) => {
 
   if (!isLoggedIn) {
     if (isDashboardRoute || isOnboardingFlow || isPasswordResetPage) {
-      const onboardingUrl = new URL("/onboarding", req.nextUrl);
+      const onboardingUrl = new URL('/onboarding', req.nextUrl);
 
       onboardingUrl.search = search;
 
@@ -187,9 +184,7 @@ export default auth((req) => {
   // ====================================================
 
   if (isLoginPage) {
-    return Response.redirect(
-      new URL(getRoleDashboardPath(user.role), req.nextUrl),
-    );
+    return Response.redirect(new URL(getRoleDashboardPath(user.role), req.nextUrl));
   }
 
   // ====================================================
@@ -197,43 +192,31 @@ export default auth((req) => {
   // ====================================================
 
   if (user && !user.hasCompletedOnboarding && isDashboardRoute) {
-    return Response.redirect(new URL("/onboarding/questions", req.nextUrl));
+    return Response.redirect(new URL('/onboarding/questions', req.nextUrl));
   }
 
   // ====================================================
   // RULE 4: PREVENT GOING BACK TO ONBOARDING
   // ====================================================
 
-  if (
-    user &&
-    user.hasCompletedOnboarding &&
-    (isOnboardingLanding || isOnboardingFlow)
-  ) {
-    return Response.redirect(
-      new URL(getRoleDashboardPath(user.role), req.nextUrl),
-    );
+  if (user && user.hasCompletedOnboarding && (isOnboardingLanding || isOnboardingFlow)) {
+    return Response.redirect(new URL(getRoleDashboardPath(user.role), req.nextUrl));
   }
 
   // ====================================================
   // RULE 5: PREVENT ROLE SPOOFING
   // ====================================================
 
-  if (pathname.startsWith("/dashboard/admin") && user.role !== "ADMIN") {
-    return Response.redirect(
-      new URL(getRoleDashboardPath(user.role), req.nextUrl),
-    );
+  if (pathname.startsWith('/dashboard/admin') && user.role !== 'ADMIN') {
+    return Response.redirect(new URL(getRoleDashboardPath(user.role), req.nextUrl));
   }
 
-  if (pathname.startsWith("/dashboard/lecturer") && user.role !== "LECTURER") {
-    return Response.redirect(
-      new URL(getRoleDashboardPath(user.role), req.nextUrl),
-    );
+  if (pathname.startsWith('/dashboard/lecturer') && user.role !== 'LECTURER') {
+    return Response.redirect(new URL(getRoleDashboardPath(user.role), req.nextUrl));
   }
 
-  if (pathname.startsWith("/dashboard/student") && user.role !== "STUDENT") {
-    return Response.redirect(
-      new URL(getRoleDashboardPath(user.role), req.nextUrl),
-    );
+  if (pathname.startsWith('/dashboard/student') && user.role !== 'STUDENT') {
+    return Response.redirect(new URL(getRoleDashboardPath(user.role), req.nextUrl));
   }
 
   return;
@@ -241,20 +224,20 @@ export default auth((req) => {
 
 function getRoleDashboardPath(role?: string) {
   switch (role) {
-    case "ADMIN":
-      return "/dashboard/admin";
+    case 'ADMIN':
+      return '/dashboard/admin';
 
-    case "LECTURER":
-      return "/dashboard/lecturer";
+    case 'LECTURER':
+      return '/dashboard/lecturer';
 
-    case "STUDENT":
-      return "/dashboard/student";
+    case 'STUDENT':
+      return '/dashboard/student';
 
     default:
-      return "/";
+      return '/';
   }
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
 };

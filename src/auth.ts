@@ -1,10 +1,10 @@
-import NextAuth from "next-auth";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import Credentials from "next-auth/providers/credentials";
-import Google from "next-auth/providers/google";
-import bcryptjs from "bcryptjs";
-import { authConfig } from "./auth.config";
-import { prisma } from "@/lib/prisma";
+import NextAuth from 'next-auth';
+import { PrismaAdapter } from '@auth/prisma-adapter';
+import Credentials from 'next-auth/providers/credentials';
+import Google from 'next-auth/providers/google';
+import bcryptjs from 'bcryptjs';
+import { authConfig } from './auth.config';
+import { prisma } from '@/lib/prisma';
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -15,13 +15,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       clientSecret: process.env.AUTH_GOOGLE_SECRET,
     }),
     Credentials({
-      name: "Credentials",
+      name: 'Credentials',
       credentials: {
-        email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" },
-        role: { label: "Role", type: "role" },
-        groupRole: { label: "Group Role", type: "groupRole" },
-        studentId: { label: "Student ID", type: "studentId" },
+        email: { label: 'Email', type: 'email' },
+        password: { label: 'Password', type: 'password' },
+        role: { label: 'Role', type: 'role' },
+        groupRole: { label: 'Group Role', type: 'groupRole' },
+        studentId: { label: 'Student ID', type: 'studentId' },
       },
       async authorize(credentials) {
         const email = credentials.email as string;
@@ -35,13 +35,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         });
 
         if (!user) {
-          throw new Error("User not found");
+          throw new Error('User not found');
         }
 
         const validPassword = await bcryptjs.compare(password, user.password);
 
         if (!validPassword) {
-          throw new Error("Invalid password");
+          throw new Error('Invalid password');
         }
 
         // Role validation
@@ -54,25 +54,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         // Student group role validation
         if (
-          user.role.toUpperCase() === "STUDENT" &&
+          user.role.toUpperCase() === 'STUDENT' &&
           selectedGroupRole &&
           user.groupRole?.toUpperCase() !== selectedGroupRole.toUpperCase()
         ) {
-          throw new Error(
-            `This account belongs to a different student group role`,
-          );
+          throw new Error(`This account belongs to a different student group role`);
         }
 
         //  Student ID validation
-        if (
-          user.role.toUpperCase() === "STUDENT" &&
-          studentId &&
-          studentId.trim() !== ""
-        ) {
+        if (user.role.toUpperCase() === 'STUDENT' && studentId && studentId.trim() !== '') {
           if (!user.studentId || user.studentId !== studentId) {
-            throw new Error(
-              `This student ID is not associated with this account`,
-            );
+            throw new Error(`This student ID is not associated with this account`);
           }
         }
 
@@ -103,13 +95,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const { trigger } = params;
 
       // Second, if it's an update trigger, run the deep Prisma database validation pass
-      if (trigger === "update" && token?.id) {
+      if (trigger === 'update' && token?.id) {
         const freshUser = await prisma.user.findUnique({
           where: { id: token.id as string },
         });
 
         if (freshUser) {
-          console.log("Database aligned with token session map!");
+          console.log('Database aligned with token session map!');
           token.hasCompletedOnboarding = freshUser.hasCompletedOnboarding;
           token.isPasswordSetupComplete = freshUser.isPasswordSetupComplete;
         }

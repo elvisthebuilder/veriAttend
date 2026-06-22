@@ -1,6 +1,6 @@
-"use server";
+'use server';
 
-import { prisma } from "@/lib/prisma";
+import { prisma } from '@/lib/prisma';
 
 export async function verifyStudentIdPlacement(data: {
   studentId: string;
@@ -16,7 +16,7 @@ export async function verifyStudentIdPlacement(data: {
   if (!record) {
     return {
       success: false,
-      error: "Student ID not recognized by the institution.",
+      error: 'Student ID not recognized by the institution.',
     };
   }
 
@@ -24,7 +24,7 @@ export async function verifyStudentIdPlacement(data: {
   if (record.isRegistered) {
     return {
       success: false,
-      error: "An account has already been registered with this Student ID.",
+      error: 'An account has already been registered with this Student ID.',
     };
   }
 
@@ -39,21 +39,16 @@ export async function verifyStudentIdPlacement(data: {
   const dbProgId = record.programId.trim().toLowerCase();
   const formProgId = data.programId.trim().toLowerCase();
 
-  if (
-    dbInstId !== formInstId ||
-    dbDeptId !== formDeptId ||
-    dbProgId !== formProgId
-  ) {
+  if (dbInstId !== formInstId || dbDeptId !== formDeptId || dbProgId !== formProgId) {
     // Debug helper logs so you can see the exact values in your terminal console!
-    console.log("🔍 Match Mismatch Detected:");
+    console.log('🔍 Match Mismatch Detected:');
     console.log(`Institution: DB(${dbInstId}) vs Form(${formInstId})`);
     console.log(`Department: DB(${dbDeptId}) vs Form(${formDeptId})`);
     console.log(`Program: DB(${dbProgId}) vs Form(${formProgId})`);
 
     return {
       success: false,
-      error:
-        "This Student ID is not allocated to this specific department or program.",
+      error: 'This Student ID is not allocated to this specific department or program.',
     };
   }
 

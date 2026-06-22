@@ -87,13 +87,76 @@ managing both student and lecturer attendance.
 
 ## Tools and Technologies
 
-- **Frontend**: Next.js, React, Tailwind CSS, TypeScript, Shadcn UI
+- **Frontend**: Next.js 15, React 19, Tailwind CSS, TypeScript, Shadcn UI
 - **Backend**: Next.js API Routes, Prisma ORM, PostgreSQL
-- **Authentication**: Auth.js
+- **Authentication**: Auth.js (NextAuth)
 - **Deployment**: Vercel, Railway
 - **Version Control**: Git, GitHub
-- **Testing**: Jest, React Testing Library
+- **Code Quality**: ESLint, Prettier
 - **CI/CD**: GitHub Actions
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+
+- PostgreSQL database (local or cloud)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repository-url>
+cd veriAttend
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Create a `.env.local` file based on `.env.example`:
+
+```bash
+cp .env.example .env.local
+```
+
+4. Update the `.env.local` file with your database credentials:
+
+```env
+AUTH_SECRET=your-secret-here-generate-with-openssl-rand-base64-32
+DATABASE_URL=postgresql://user:password@localhost:5432/veriattend?schema=public
+```
+
+5. Run database migrations:
+
+```bash
+npx prisma db push
+```
+
+6. Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Code Quality & Formatting
+
+- **Linting**: `npm run lint` or `npm run lint:fix`
+- **Formatting**: `npm run format` or `npm run format:check`
+
+## CI/CD
+
+This project uses GitHub Actions for continuous integration. The CI pipeline runs:
+
+- ESLint for code quality checks
+- Prettier for code formatting
+- Next.js production build
 
 ## Future Integrations and Enhancements
 
@@ -111,35 +174,30 @@ managing both student and lecturer attendance.
 ├── README.md
 ├── package.json
 ├── tsconfig.json
-├── next.config.js
+├── next.config.mjs
+├── .env.example
+├── .env.local
+├── .gitignore
+├── .github/workflows/ci.yml
 ├── public/
 │   ├── favicon.ico
 │   ├── logo.png
 │   └── ...
 ├── src/
-│   ├── components/
-│   │   ├── AttendanceForm.tsx
-│   │   ├── AttendanceList.tsx
-│   │   ├── Dashboard.tsx
-│   │   └── ...
-│   ├── pages/
+│   ├── app/
+│   │   ├── api/
 │   │   ├── auth/
-│   │   │   └── login.tsx
 │   │   ├── dashboard/
-│   │   │   └── dashboard.tsx
 │   │   └── ...
-│   ├── styles/
-│   │   ├── globals.css
-│   │   └── ...
-│   ├── utils/
-│   │   ├── api.ts
-│   │   └── ...
-│   ├── prisma/
-│   │   ├── schema.prisma
-│   │   └── ...
+│   ├── components/
+│   ├── lib/
+│   ├── features/
+│   ├── types/
 │   └── ...
-├── .env
-├── .gitignore
+├── prisma/
+│   ├── schema.prisma
+│   ├── migrations/
+│   └── sql/
 └── ...
 ```
 

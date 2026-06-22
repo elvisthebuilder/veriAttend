@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from 'react';
 import {
   ArrowLeft,
   UserPlus,
@@ -11,11 +11,11 @@ import {
   Building2,
   BookOpen,
   Users,
-} from "lucide-react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { signUpUser } from "@/app/auth/signup/actions";
-import { verifyStudentIdPlacement } from "@/action";
+} from 'lucide-react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { signUpUser } from '@/app/auth/signup/actions';
+import { verifyStudentIdPlacement } from '@/action';
 
 interface SignUpFormProps {
   institutions: {
@@ -50,29 +50,22 @@ export default function SignUpForm({
   academicGroups,
 }: SignUpFormProps) {
   const [isPending, startTransition] = useTransition();
-  const [selectedInstitutionId, setSelectedInstitutionId] = useState("");
-  const [selectedDepartmentId, setSelectedDepartmentId] = useState("");
-  const [selectedProgramId, setSelectedProgramId] = useState("");
+  const [selectedInstitutionId, setSelectedInstitutionId] = useState('');
+  const [selectedDepartmentId, setSelectedDepartmentId] = useState('');
+  const [selectedProgramId, setSelectedProgramId] = useState('');
   const [error, setError] = useState<string | null>(null);
   // Inside your SignUp Form component
-  const [studentId, setStudentId] = useState("");
+  const [studentId, setStudentId] = useState('');
   const [isValidating, setIsValidating] = useState(false);
-  const [verificationError, setVerificationError] = useState<string | null>(
-    null,
-  );
+  const [verificationError, setVerificationError] = useState<string | null>(null);
 
   const searchParams = useSearchParams();
-  const urlRole = searchParams.get("role");
-  const urlGroupRole = searchParams.get("groupRole");
+  const urlRole = searchParams.get('role');
+  const urlGroupRole = searchParams.get('groupRole');
 
   useEffect(() => {
     // If the user has typed an ID and selected everything, run validation automatically
-    if (
-      studentId.trim() &&
-      selectedInstitutionId &&
-      selectedDepartmentId &&
-      selectedProgramId
-    ) {
+    if (studentId.trim() && selectedInstitutionId && selectedDepartmentId && selectedProgramId) {
       handleStudentIdBlur();
     }
   }, [selectedInstitutionId, selectedDepartmentId, selectedProgramId]);
@@ -100,10 +93,10 @@ export default function SignUpForm({
       });
 
       if (!result.success) {
-        setVerificationError(result.error || "Student ID validation failed.");
+        setVerificationError(result.error || 'Student ID validation failed.');
       }
     } catch (err) {
-      setVerificationError("Could not connect to verification servers.");
+      setVerificationError('Could not connect to verification servers.');
     } finally {
       setIsValidating(false);
     }
@@ -113,53 +106,49 @@ export default function SignUpForm({
     setError(null);
 
     if (verificationError) {
-      setError(
-        "Please resolve validation errors before creating your account.",
-      );
+      setError('Please resolve validation errors before creating your account.');
       return;
     }
 
     // Manually verify and inject the tracking values into the submission stream
-    formData.set("studentId", studentId.trim());
-    formData.set("institutionId", selectedInstitutionId);
-    formData.set("departmentId", selectedDepartmentId);
-    formData.set("programId", selectedProgramId);
+    formData.set('studentId', studentId.trim());
+    formData.set('institutionId', selectedInstitutionId);
+    formData.set('departmentId', selectedDepartmentId);
+    formData.set('programId', selectedProgramId);
 
     // Grab the value from the academic group select input manually
-    const groupSelect = document.getElementById(
-      "academicGroup",
-    ) as HTMLSelectElement | null;
+    const groupSelect = document.getElementById('academicGroup') as HTMLSelectElement | null;
     if (groupSelect && groupSelect.value) {
-      formData.set("academicGroupId", groupSelect.value);
+      formData.set('academicGroupId', groupSelect.value);
     }
 
     startTransition(async () => {
       try {
-        console.log("Form data submitted successfully");
+        console.log('Form data submitted successfully');
         const result = await signUpUser(formData);
 
         if (result && !result.success) {
-          setError(result.error || "Signup failed.");
+          setError(result.error || 'Signup failed.');
         }
       } catch (error) {
-        setError("A network error occurred. Please try again.");
-        console.error("Signup dispatch failed:", error);
+        setError('A network error occurred. Please try again.');
+        console.error('Signup dispatch failed:', error);
       }
     });
   };
 
   const selectStyles =
-    "w-full pl-10 pr-10 py-2.5 rounded-xl border border-border/80 bg-card focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50 text-sm transition-all appearance-none cursor-pointer";
+    'w-full pl-10 pr-10 py-2.5 rounded-xl border border-border/80 bg-card focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50 text-sm transition-all appearance-none cursor-pointer';
 
   const handleInstitutionChange = (id: string) => {
     setSelectedInstitutionId(id);
-    setSelectedDepartmentId("");
-    setSelectedProgramId("");
+    setSelectedDepartmentId('');
+    setSelectedProgramId('');
   };
 
   const handleDepartmentChange = (id: string) => {
     setSelectedDepartmentId(id);
-    setSelectedProgramId("");
+    setSelectedProgramId('');
   };
 
   return (
@@ -169,29 +158,24 @@ export default function SignUpForm({
           href="/onboarding"
           className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors group"
         >
-          <ArrowLeft
-            size={16}
-            className="group-hover:-translate-x-0.5 transition-transform"
-          />
+          <ArrowLeft size={16} className="group-hover:-translate-x-0.5 transition-transform" />
           Back to role selection
         </Link>
       </div>
 
       <div className="space-y-2 mb-6">
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Create account
-        </h1>
+        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Create account</h1>
         <p className="text-muted-foreground text-sm">
-          Join VeriAttend as a{" "}
+          Join VeriAttend as a{' '}
           <span className="font-semibold text-primary capitalize">
-            {urlRole?.toLowerCase() || "user"}
+            {urlRole?.toLowerCase() || 'user'}
           </span>
-          {urlRole === "student" && urlGroupRole && (
+          {urlRole === 'student' && urlGroupRole && (
             <>
-              {" "}
+              {' '}
               (
               <span className="font-medium text-foreground text-xs uppercase tracking-wider">
-                {urlGroupRole.replace("_", " ")}
+                {urlGroupRole.replace('_', ' ')}
               </span>
               )
             </>
@@ -208,8 +192,8 @@ export default function SignUpForm({
             {error}
           </div>
         )}
-        <input type="hidden" name="role" value={urlRole || ""} />
-        <input type="hidden" name="groupRole" value={urlGroupRole || ""} />
+        <input type="hidden" name="role" value={urlRole || ''} />
+        <input type="hidden" name="groupRole" value={urlGroupRole || ''} />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label
@@ -335,7 +319,7 @@ export default function SignUpForm({
           </div>
         </div>
 
-        {urlRole === "student" && (
+        {urlRole === 'student' && (
           <div className="space-y-5 pt-2 border-t border-border/40 mt-6 animate-fade-in">
             <div className="space-y-1.5">
               <label
@@ -356,7 +340,7 @@ export default function SignUpForm({
                   required
                   disabled={isPending || isValidating}
                   value={studentId}
-                  onChange={(e) => {
+                  onChange={e => {
                     setStudentId(e.target.value);
                     if (verificationError) setVerificationError(null);
                   }}
@@ -364,8 +348,8 @@ export default function SignUpForm({
                   placeholder="STU-2026-XXXX"
                   className={`w-full pl-10 pr-4 py-2.5 rounded-xl border bg-card focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50 text-sm transition-all ${
                     verificationError
-                      ? "border-destructive focus:border-destructive focus:ring-destructive/20"
-                      : "border-border/80"
+                      ? 'border-destructive focus:border-destructive focus:ring-destructive/20'
+                      : 'border-border/80'
                   }`}
                 />
               </div>
@@ -399,13 +383,13 @@ export default function SignUpForm({
                   required
                   disabled={isPending}
                   className={selectStyles}
-                  onChange={(e) => handleInstitutionChange(e.target.value)}
+                  onChange={e => handleInstitutionChange(e.target.value)}
                   value={selectedInstitutionId}
                 >
                   <option value="">Select your Institution</option>
-                  {institutions.map((inst) => (
+                  {institutions.map(inst => (
                     <option key={inst.id} value={inst.id}>
-                      {inst.name} {inst.shortName ? `(${inst.shortName})` : ""}
+                      {inst.name} {inst.shortName ? `(${inst.shortName})` : ''}
                     </option>
                   ))}
                 </select>
@@ -432,16 +416,14 @@ export default function SignUpForm({
                   name="departmentId"
                   required
                   className={selectStyles}
-                  onChange={(e) => handleDepartmentChange(e.target.value)}
+                  onChange={e => handleDepartmentChange(e.target.value)}
                   value={selectedDepartmentId}
                   disabled={!selectedInstitutionId || isPending}
                 >
                   <option value="">Select your Department</option>
                   {departments
-                    .filter(
-                      (dep) => dep.institutionId === selectedInstitutionId,
-                    )
-                    .map((dep) => (
+                    .filter(dep => dep.institutionId === selectedInstitutionId)
+                    .map(dep => (
                       <option key={dep.id} value={dep.id}>
                         {dep.name}
                       </option>
@@ -470,16 +452,16 @@ export default function SignUpForm({
                   name="programId"
                   required
                   value={selectedProgramId}
-                  onChange={(e) => setSelectedProgramId(e.target.value)}
+                  onChange={e => setSelectedProgramId(e.target.value)}
                   className={selectStyles}
                   disabled={!selectedDepartmentId || isPending}
                 >
                   <option value="">Select your Program</option>
                   {programs
-                    .filter((prg) => prg.departmentId === selectedDepartmentId)
-                    .map((prg) => (
+                    .filter(prg => prg.departmentId === selectedDepartmentId)
+                    .map(prg => (
                       <option key={prg.id} value={prg.id}>
-                        {prg.name} {prg.shortName ? `- ${prg.shortName}` : ""}
+                        {prg.name} {prg.shortName ? `- ${prg.shortName}` : ''}
                       </option>
                     ))}
                 </select>
@@ -510,8 +492,8 @@ export default function SignUpForm({
                 >
                   <option value="">Select your Group</option>
                   {(academicGroups || [])
-                    .filter((acg) => acg.programId === selectedProgramId)
-                    .map((acg) => (
+                    .filter(acg => acg.programId === selectedProgramId)
+                    .map(acg => (
                       <option key={acg.id} value={acg.id}>
                         {acg.name} (Level {acg.level})
                       </option>
@@ -530,17 +512,14 @@ export default function SignUpForm({
           disabled={isPending}
           className="w-full mt-4 px-6 py-3 bg-primary disabled:opacity-60 hover:bg-primary/95 text-primary-foreground font-semibold text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
-          {isPending ? "Creating your workspace..." : "Register profile"}
+          {isPending ? 'Creating your workspace...' : 'Register profile'}
           {!isPending && <UserPlus size={16} />}
         </button>
       </form>
 
       <p className="text-center text-xs text-muted-foreground mt-6">
-        Already have an active account?{" "}
-        <Link
-          href="/login"
-          className="text-primary hover:underline font-medium"
-        >
+        Already have an active account?{' '}
+        <Link href="/login" className="text-primary hover:underline font-medium">
           Sign in
         </Link>
       </p>
